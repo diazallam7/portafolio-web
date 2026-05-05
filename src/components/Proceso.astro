@@ -1,0 +1,99 @@
+---
+const steps = [
+  {
+    n: '01',
+    title: 'Entiendo tu negocio',
+    desc: 'Antes de proponer cualquier solución, entiendo tu operación, tus problemas y lo que necesitás resolver.',
+  },
+  {
+    n: '02',
+    title: 'Diseño la solución',
+    desc: 'Propongo una arquitectura adaptada a tu caso específico. No templates, no soluciones copiadas.',
+  },
+  {
+    n: '03',
+    title: 'Desarrollo e implemento',
+    desc: 'Construcción con entregas iterativas para que puedas ver el avance desde el primer día.',
+  },
+  {
+    n: '04',
+    title: 'Soporte y mejoras',
+    desc: 'El sistema crece con tu negocio. Soporte continuo y evolución según las nuevas necesidades.',
+  },
+];
+---
+<section id="proceso">
+  <div class="container">
+    <div class="proceso-header reveal">
+      <p class="sec-label">Proceso</p>
+      <h2 class="sec-title">Cómo es el proceso</h2>
+      <p class="sec-sub">Antes de escribir una sola línea de código, entendemos el negocio. Siempre.</p>
+    </div>
+    <div class="steps reveal reveal-d1">
+      {steps.map(s => (
+        <div class="step">
+          <div class="step-n">{s.n}</div>
+          <div class="step-title">{s.title}</div>
+          <div class="step-desc">{s.desc}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 }).observe(document.querySelector('#proceso .proceso-header')!);
+
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  }, { threshold: 0.1 }).observe(document.querySelector('#proceso .steps')!);
+</script>
+
+<style>
+  #proceso {
+    padding: 128px 0;
+    background: var(--bg-alt);
+  }
+  .proceso-header { margin-bottom: 64px; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .step {
+    background: var(--white);
+    padding: 40px 32px;
+    transition: background 300ms;
+  }
+  .step:hover { background: var(--bg); }
+  .step-n {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    line-height: 1;
+    color: var(--border);
+    margin-bottom: 22px;
+    transition: color 400ms ease-out;
+    user-select: none;
+  }
+  .step:hover .step-n { color: var(--accent); }
+  .step-title {
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 10px; letter-spacing: -.1px;
+  }
+  .step-desc {
+    font-size: 14px; color: var(--txt-2); line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>

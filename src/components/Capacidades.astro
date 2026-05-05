@@ -1,0 +1,135 @@
+---
+const features = [
+  {
+    title: 'Gestión de ventas (POS)',
+    desc:  'Control total de cada venta en tiempo real. Caja, tickets y múltiples métodos de pago.',
+    icon:  `<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>`,
+  },
+  {
+    title: 'Control de stock',
+    desc:  'Inventario actualizado en cada movimiento. Alertas de reposición automáticas.',
+    icon:  `<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>`,
+  },
+  {
+    title: 'Gestión de clientes',
+    desc:  'Base de datos, historial de compras y seguimiento de cada relación comercial.',
+    icon:  `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>`,
+  },
+  {
+    title: 'Reportes y estadísticas',
+    desc:  'Información clara para tomar decisiones. Ventas, gastos, márgenes y tendencias.',
+    icon:  `<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>`,
+  },
+  {
+    title: 'Facturación electrónica',
+    desc:  'Integración con SIFEN. Documentos electrónicos generados directamente desde el sistema.',
+    icon:  `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>`,
+  },
+  {
+    title: 'Automatización',
+    desc:  'Menos tareas manuales, más tiempo para el negocio. Flujos que trabajan solos.',
+    icon:  `<circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>`,
+  },
+];
+---
+<section id="capacidades">
+  <div class="container">
+    <div class="cap-header reveal">
+      <p class="sec-label">Capacidades</p>
+      <h2 class="sec-title">¿Qué podemos construir?</h2>
+      <p class="sec-sub">No hay un rubro que no pueda sistematizarse. Estas son las piezas con las que trabajamos.</p>
+    </div>
+    <div class="cap-grid">
+      {features.map((f, i) => (
+        <div class="cap-item clip-reveal" style={`transition-delay: ${i * 0.07}s`}>
+          <div class="cap-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true" set:html={f.icon} />
+          </div>
+          <div class="cap-title">{f.title}</div>
+          <div class="cap-desc">{f.desc}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const items = document.querySelectorAll('.clip-reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+
+  // Standard reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    }, { threshold: 0.1 }).observe(el);
+  });
+</script>
+
+<style>
+  #capacidades {
+    padding: 128px 0;
+    position: relative;
+  }
+  /* dot pattern background */
+  #capacidades::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(27,31,46,.09) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .cap-header { margin-bottom: 60px; position: relative; }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+  .cap-item {
+    background: var(--white);
+    padding: 40px 36px;
+    cursor: default;
+    transition: background 300ms ease-out;
+  }
+  .cap-item:hover { background: var(--bg); }
+  .cap-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-alt);
+    border-radius: var(--radius-sm);
+    color: var(--txt);
+    margin-bottom: 20px;
+    transition: background 300ms, color 300ms;
+  }
+  .cap-item:hover .cap-icon {
+    background: rgba(200,146,42,.1);
+    color: var(--accent);
+  }
+  .cap-title {
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 8px; letter-spacing: -.1px;
+  }
+  .cap-desc {
+    font-size: 14px; color: var(--txt-2); line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cap-grid { grid-template-columns: 1fr; }
+  }
+</style>
