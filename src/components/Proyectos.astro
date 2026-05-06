@@ -51,11 +51,8 @@
       </div>
 
       <div class="proy-card reveal reveal-d1" data-spotlight>
-        <div class="proy-shot proy-shot--placeholder">
-          <div class="proy-placeholder">
-            <img src="/logos/medina.jpg" alt="Sastrería Medina" class="placeholder-logo" />
-            <span>Sistema activo</span>
-          </div>
+        <div class="proy-shot">
+          <img src="/logins/medina.png" alt="Sastrería Medina" loading="lazy" />
           <span class="tipo-badge">Sistema de gestión</span>
         </div>
         <div class="proy-body">
@@ -82,14 +79,14 @@
       </div>
       <div class="proy-wide-body">
         <div class="proy-meta">
-          <img src="/logos/halu.jpg" alt="Halu" class="proy-logo proy-logo--dark" />
-          <span class="proy-sector" style="color:rgba(255,255,255,.4)">Perfumería artesanal</span>
+          <img src="/logos/halu.jpg" alt="Halu" class="proy-logo" />
+          <span class="proy-sector">Perfumería artesanal</span>
         </div>
-        <p class="proy-desc" style="color:rgba(255,255,255,.65)">Plataforma de venta directa con catálogo visual y derivación a WhatsApp. Diseño editorial de lujo adaptado a la identidad de la marca.</p>
+        <p class="proy-desc">Plataforma de venta directa con catálogo visual y derivación a WhatsApp. Diseño editorial de lujo adaptado a la identidad de la marca.</p>
         <div class="tags">
-          <span class="tag tag--dark">Web</span>
-          <span class="tag tag--dark">Catálogo</span>
-          <span class="tag tag--dark">WhatsApp</span>
+          <span class="tag">Web</span>
+          <span class="tag">Catálogo</span>
+          <span class="tag">WhatsApp</span>
         </div>
         <a href="https://halu.alldz-systems.site/" target="_blank" rel="noopener" class="proy-link">
           Ver sitio
@@ -114,14 +111,6 @@
       card.style.setProperty('--my', '-9999px');
     });
   });
-
-  // Scroll reveal
-  new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
-    .observe(document.querySelector('#proyectos .proy-header')!);
 
   document.querySelectorAll('#proyectos .reveal').forEach(el => {
     new IntersectionObserver(([e]) => {
@@ -197,6 +186,9 @@
   .proy-wide--dark .proy-wide-shot {
     order: 0;
   }
+  .proy-wide--dark .proy-wide-body {
+    background: var(--white);
+  }
 
   /* ── DUO GRID ── */
   .proy-duo {
@@ -270,7 +262,6 @@
     height: 36px; width: auto;
     object-fit: contain; object-position: left;
   }
-  .proy-logo--dark { filter: brightness(0) invert(1); opacity: .8; }
   .proy-sector {
     font-family: var(--font-mono);
     font-size: 10px; color: var(--txt-3);
@@ -280,7 +271,6 @@
     font-size: 14px; color: var(--txt-2);
     line-height: 1.7; margin-bottom: 18px;
   }
-
   /* tags */
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
@@ -288,11 +278,6 @@
     border-radius: 100px; padding: 4px 12px;
     font-size: 12px; font-weight: 500;
   }
-  .tag--dark {
-    background: rgba(255,255,255,.08);
-    color: rgba(255,255,255,.55);
-  }
-
   .proy-link {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 13px; font-weight: 500;

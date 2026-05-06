@@ -1,4 +1,6 @@
 ---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
 const groups = [
   {
     label: 'Vista general',
@@ -23,188 +25,202 @@ const groups = [
   },
 ];
 ---
-<section id="erp-wrapper">
-  <!-- sticky scroll container: tall enough for 3 chapters -->
-  <div id="erp" style="height: 310vh; position: relative;">
-    <div class="erp-sticky">
-      <div class="container">
-        <div class="erp-inner">
 
-          <!-- LEFT: text + module groups -->
-          <div class="erp-content">
-            <p class="sec-label">Producto propio</p>
-            <h2 class="sec-title">Nuestro ERP — listo para tu negocio</h2>
-            <p class="erp-sub">Sistema completo y modular desarrollado desde cero. Se adapta a distintos tipos de negocio sin arrancar de cero cada vez.</p>
+<section id="erp">
+  <div class="container">
 
-            <div class="erp-groups" id="erp-groups">
-              {groups.map((g, i) => (
-                <div class={`erp-group ${i === 0 ? 'active' : ''}`} data-group={i}>
-                  <div class="group-label">
-                    <span class="group-idx">{String(i + 1).padStart(2, '0')}</span>
-                    {g.label}
-                  </div>
-                  <div class="group-modules">
-                    {g.modules.map(m => (
-                      <div class="erp-mod">
-                        <span class="mod-dot"></span>
-                        {m}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+    <div class="erp-header reveal">
+      <p class="sec-label">Producto propio</p>
+      <h2 class="sec-title">Nuestro ERP — listo para tu negocio</h2>
+      <p class="sec-sub">Sistema completo y modular desarrollado desde cero. Se adapta a distintos tipos de negocio sin arrancar de cero cada vez.</p>
+    </div>
 
-            <!-- progress -->
-            <div class="erp-progress">
-              <div class="progress-track">
-                <div class="progress-fill" id="erp-fill"></div>
+    <div class="erp-inner">
+
+      <!-- LEFT: tabs clickeables -->
+      <div class="erp-tabs">
+        <div class="erp-groups">
+          {groups.map((g, i) => (
+            <button
+              class={`erp-group ${i === 0 ? 'active' : ''}`}
+              data-group={i}
+              type="button"
+            >
+              <div class="group-header">
+                <span class="group-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span class="group-name">{g.label}</span>
+                <span class="group-chevron" aria-hidden="true">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M9 18l6-6-6-6"/>
+                  </svg>
+                </span>
               </div>
-              <div class="progress-labels">
-                {groups.map((g, i) => (
-                  <span class={`prog-label ${i === 0 ? 'active' : ''}`} data-pi={i}>{g.label}</span>
+              <div class="group-modules">
+                {g.modules.map(m => (
+                  <div class="erp-mod">
+                    <span class="mod-dot"></span>
+                    {m}
+                  </div>
                 ))}
               </div>
-            </div>
+            </button>
+          ))}
+        </div>
 
-            <div class="erp-cta">
-              <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
-                <span>Consultar sobre el ERP</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- RIGHT: screenshots crossfade inside browser -->
-          <div class="erp-visual">
-            <div class="browser erp-browser">
-              <div class="browser-bar">
-                <div class="b-dots"><span></span><span></span><span></span></div>
-                <div class="b-url" id="erp-url">{groups[0].url}</div>
-              </div>
-              <div class="erp-shots">
-                {groups.map((g, i) => (
-                  <img
-                    src={g.shot}
-                    alt={g.alt}
-                    loading="lazy"
-                    class={`erp-shot ${i === 0 ? 'active' : ''}`}
-                    data-shot={i}
-                  />
-                ))}
-              </div>
-            </div>
-            <!-- chapter counter -->
-            <div class="chapter-badge" id="chapter-badge">1 / 3</div>
-          </div>
-
+        <div class="erp-cta">
+          <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
+            <WhatsAppIcon size={18} />
+            <span>Consultar sobre el ERP</span>
+          </a>
         </div>
       </div>
+
+      <!-- RIGHT: browser mockup con crossfade -->
+      <div class="erp-visual">
+        <div class="browser erp-browser">
+          <div class="browser-bar">
+            <div class="b-dots"><span></span><span></span><span></span></div>
+            <div class="b-url" id="erp-url">{groups[0].url}</div>
+          </div>
+          <div class="erp-shots">
+            {groups.map((g, i) => (
+              <img
+                src={g.shot}
+                alt={g.alt}
+                loading="lazy"
+                class={`erp-shot ${i === 0 ? 'active' : ''}`}
+                data-shot={i}
+              />
+            ))}
+          </div>
+        </div>
+        <!-- indicadores de paso -->
+        <div class="erp-dots" role="tablist" aria-label="Sección activa">
+          {groups.map((g, i) => (
+            <button
+              class={`erp-dot ${i === 0 ? 'active' : ''}`}
+              data-dot={i}
+              type="button"
+              role="tab"
+              aria-label={`Ver ${g.label}`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <script>
-  const section  = document.getElementById('erp')!;
-  const fill     = document.getElementById('erp-fill')!;
-  const urlEl    = document.getElementById('erp-url')!;
-  const badge    = document.getElementById('chapter-badge')!;
-  const shots    = document.querySelectorAll<HTMLElement>('.erp-shot');
-  const groups   = document.querySelectorAll<HTMLElement>('.erp-group');
-  const progLbls = document.querySelectorAll<HTMLElement>('[data-pi]');
+  const groupBtns = document.querySelectorAll<HTMLElement>('.erp-group');
+  const shots     = document.querySelectorAll<HTMLElement>('.erp-shot');
+  const dotBtns   = document.querySelectorAll<HTMLElement>('.erp-dot');
+  const urlEl     = document.getElementById('erp-url')!;
 
   const urls = ['alldz-systems.site/dashboard', 'alldz-systems.site/pos', 'alldz-systems.site/reportes'];
-
   let current = 0;
 
   function setActive(idx: number) {
     if (idx === current) return;
     current = idx;
-
-    shots.forEach((s, i)    => s.classList.toggle('active', i === idx));
-    groups.forEach((g, i)   => g.classList.toggle('active', i === idx));
-    progLbls.forEach((l, i) => l.classList.toggle('active', i === idx));
-
+    groupBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    shots.forEach((s, i)     => s.classList.toggle('active', i === idx));
+    dotBtns.forEach((d, i)   => d.classList.toggle('active', i === idx));
     urlEl.textContent = urls[idx];
-    badge.textContent = `${idx + 1} / 3`;
   }
 
-  window.addEventListener('scroll', () => {
-    const rect   = section.getBoundingClientRect();
-    const travel = section.offsetHeight - window.innerHeight;
-    const pct    = Math.max(0, Math.min(1, -rect.top / travel));
+  groupBtns.forEach((btn, i) => btn.addEventListener('click', () => setActive(i)));
+  dotBtns.forEach((dot, i)   => dot.addEventListener('click', () => setActive(i)));
 
-    fill.style.width = `${pct * 100}%`;
-
-    const idx = Math.min(2, Math.floor(pct * 3));
-    setActive(idx);
-  }, { passive: true });
+  // Scroll reveal del header
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  }, { threshold: 0.1 }).observe(document.querySelector('#erp .erp-header')!);
 </script>
 
 <style>
-  #erp-wrapper { position: relative; }
-
-  .erp-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+  #erp {
+    padding: 128px 0;
+    background: var(--bg);
   }
+
+  .erp-header { margin-bottom: 64px; }
 
   .erp-inner {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 72px;
-    align-items: center;
-    width: 100%;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 64px;
+    align-items: start;
   }
 
-  .erp-sub {
-    font-size: 16px;
-    color: var(--txt-2);
-    line-height: 1.72;
+  /* ── TABS (grupos clickeables) ── */
+  .erp-groups {
+    display: flex;
+    flex-direction: column;
     margin-bottom: 36px;
   }
-
-  /* module groups */
-  .erp-groups { display: flex; flex-direction: column; gap: 0; }
   .erp-group {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
     border-left: 2px solid var(--border);
     padding: 16px 20px;
-    transition: border-color 400ms ease-out;
-    cursor: default;
+    cursor: pointer;
+    transition: border-color 280ms ease-out, background 200ms;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
-  .erp-group.active { border-color: var(--accent); }
+  .erp-group:hover { background: var(--bg-alt); }
+  .erp-group.active {
+    border-left-color: var(--accent);
+    background: var(--bg-alt);
+  }
 
-  .group-label {
+  .group-header {
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+  .group-idx {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 280ms;
+    min-width: 20px;
+  }
+  .erp-group.active .group-idx { opacity: 1; }
+
+  .group-name {
     font-size: 14px;
     font-weight: 600;
     color: var(--txt-3);
-    margin-bottom: 0;
-    transition: color 300ms;
+    transition: color 280ms;
+    flex: 1;
   }
-  .erp-group.active .group-label { color: var(--txt); }
+  .erp-group:hover .group-name  { color: var(--txt-2); }
+  .erp-group.active .group-name { color: var(--txt); }
 
-  .group-idx {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    opacity: 0;
-    transition: opacity 300ms;
+  .group-chevron {
+    display: flex;
+    align-items: center;
+    color: var(--txt-3);
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), color 280ms;
   }
-  .erp-group.active .group-idx { opacity: 1; }
+  .erp-group.active .group-chevron {
+    transform: rotate(90deg);
+    color: var(--accent);
+  }
 
   .group-modules {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 2px;
     max-height: 0;
     overflow: hidden;
-    transition: max-height .4s ease-out, margin-top .4s;
+    transition: max-height .38s cubic-bezier(0.16, 1, 0.3, 1), margin-top .38s;
   }
   .erp-group.active .group-modules {
     max-height: 200px;
@@ -216,57 +232,19 @@ const groups = [
     gap: 8px;
     font-size: 13px;
     color: var(--txt-2);
-    padding: 6px 0;
-    border-radius: 4px;
-    transition: color 200ms;
+    padding: 4px 0;
   }
-  .erp-group.active .erp-mod { color: var(--txt); }
   .mod-dot {
     width: 5px; height: 5px;
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
-    opacity: 0;
-    transition: opacity 300ms;
   }
-  .erp-group.active .mod-dot { opacity: 1; }
 
-  /* progress bar */
-  .erp-progress { margin: 24px 0; }
-  .progress-track {
-    height: 2px;
-    background: var(--border);
-    border-radius: 2px;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 2px;
-    width: 0%;
-    transition: width .1s linear;
-  }
-  .progress-labels {
-    display: flex;
-    gap: 16px;
-  }
-  .prog-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--txt-3);
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    transition: color 300ms;
-    cursor: default;
-  }
-  .prog-label.active { color: var(--accent); }
-
-  .erp-cta { margin-top: 28px; }
-
-  /* screenshots */
+  /* ── VISUAL ── */
   .erp-visual { position: relative; }
   .erp-browser { position: relative; }
+
   .erp-shots {
     position: relative;
     background: #1e2236;
@@ -278,36 +256,42 @@ const groups = [
     position: absolute;
     top: 0; left: 0;
     opacity: 0;
-    transition: opacity .5s ease-out;
+    transition: opacity .4s ease-out, transform .4s ease-out;
+    transform: scale(1.025);
   }
   .erp-shot:first-child { position: relative; }
-  .erp-shot.active { opacity: 1; z-index: 1; }
-
-  /* chapter badge */
-  .chapter-badge {
-    position: absolute;
-    bottom: -14px; right: 16px;
-    background: var(--txt);
-    color: rgba(255,255,255,.8);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 6px 14px;
-    border-radius: 100px;
-    letter-spacing: .06em;
+  .erp-shot.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
   }
 
+  /* ── DOTS (indicadores de paso) ── */
+  .erp-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .erp-dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 300ms, width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .erp-dot:hover   { background: var(--txt-3); }
+  .erp-dot.active  { background: var(--accent); width: 22px; }
+
+  /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    #erp { height: auto !important; }
-    .erp-sticky { position: relative; height: auto; padding: 80px 0; }
-    .erp-inner { grid-template-columns: 1fr; }
-    .erp-visual { display: none; }
-    .erp-progress { display: none; }
-    .erp-group.active .group-modules { max-height: none; }
-    .erp-group { border-left-color: var(--accent) !important; }
-    .group-label { color: var(--txt) !important; }
-    .erp-mod { color: var(--txt) !important; }
-    .group-modules { max-height: none !important; margin-top: 10px !important; }
-    .group-idx { opacity: 1 !important; }
-    .mod-dot { opacity: 1 !important; }
+    .erp-inner { grid-template-columns: 1fr; gap: 40px; }
+    .erp-visual { order: -1; }
+  }
+  @media (max-width: 640px) {
+    .erp-dots { display: none; }
   }
 </style>

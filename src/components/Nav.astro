@@ -4,7 +4,6 @@
   <div class="container">
     <div class="nav-inner">
       <a href="#hero" class="nav-logo">
-        <img src="/logo-alldz.png" alt="Alldz Systems" onerror="this.style.display='none'" />
         <span class="nav-logo-text">Alldz Systems</span>
       </a>
       <ul class="nav-links">
@@ -12,10 +11,23 @@
         <li><a href="#erp" class="nav-link">ERP</a></li>
         <li><a href="#contacto" class="nav-link nav-cta">Contacto</a></li>
       </ul>
+      <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
+        <span class="bl"></span>
+        <span class="bl"></span>
+        <span class="bl"></span>
+      </button>
       <div class="nav-indicator" aria-hidden="true"></div>
     </div>
   </div>
 </nav>
+
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+  <ul class="nav-mobile-list">
+    <li><a href="#proyectos" class="nm-link">Proyectos</a></li>
+    <li><a href="#erp" class="nm-link">ERP</a></li>
+    <li><a href="#contacto" class="nm-link nm-cta">Contacto</a></li>
+  </ul>
+</div>
 
 <script>
   const nav    = document.getElementById('nav')!;
@@ -23,25 +35,57 @@
   const links  = nav.querySelectorAll<HTMLElement>('.nav-link:not(.nav-cta)');
   const ind    = nav.querySelector<HTMLElement>('.nav-indicator')!;
   const navEl  = nav.querySelector<HTMLElement>('.nav-links')!;
+  const inner  = nav.querySelector<HTMLElement>('.nav-inner')!;
+  const burger = document.getElementById('nav-burger') as HTMLButtonElement;
+  const mobile = document.getElementById('nav-mobile')!;
 
   // Scroll: compact nav + logo scale
   window.addEventListener('scroll', () => {
     const scrolled = window.scrollY > 24;
     nav.classList.toggle('scrolled', scrolled);
-    logo.style.transform = scrolled ? 'scale(0.93)' : 'scale(1)';
+    if (!nav.classList.contains('menu-open')) {
+      logo.style.transform = scrolled ? 'scale(0.93)' : 'scale(1)';
+    }
   }, { passive: true });
 
-  // Sliding underline indicator
+  // Sliding underline indicator — posición relativa a nav-inner (fix)
   links.forEach(link => {
     link.addEventListener('mouseenter', () => {
       const lr = link.getBoundingClientRect();
-      const nr = navEl.getBoundingClientRect();
+      const ir = inner.getBoundingClientRect();
       ind.style.width   = `${lr.width}px`;
-      ind.style.left    = `${lr.left - nr.left}px`;
+      ind.style.left    = `${lr.left - ir.left}px`;
       ind.style.opacity = '1';
     });
   });
   navEl.addEventListener('mouseleave', () => { ind.style.opacity = '0'; });
+
+  // Hamburger / mobile menu
+  const openMenu = () => {
+    nav.classList.add('menu-open');
+    mobile.classList.add('open');
+    mobile.setAttribute('aria-hidden', 'false');
+    burger.classList.add('open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Cerrar menú');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeMenu = () => {
+    nav.classList.remove('menu-open');
+    mobile.classList.remove('open');
+    mobile.setAttribute('aria-hidden', 'true');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+    document.body.style.overflow = '';
+  };
+
+  burger.addEventListener('click', () => {
+    mobile.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  mobile.querySelectorAll('.nm-link').forEach(l => l.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if (window.innerWidth > 640) closeMenu(); });
 </script>
 
 <style>
@@ -57,18 +101,27 @@
     -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 1px 0 var(--border);
   }
+  nav.menu-open {
+    background: var(--bg-dark);
+    box-shadow: none;
+    padding: 22px 0;
+  }
+  nav.menu-open .nav-logo-text { color: rgba(255,255,255,.8); transform: scale(1) !important; }
+  nav.menu-open .bl            { background: rgba(255,255,255,.75); }
+
   .nav-inner {
     display: flex; align-items: center; justify-content: space-between;
     position: relative;
   }
   .nav-logo {
     display: flex; align-items: center; gap: 10px;
+    position: relative; z-index: 1;
   }
   .nav-logo img { height: 30px; width: auto; }
   .nav-logo-text {
     font-weight: 600; font-size: 18px;
     letter-spacing: -.4px;
-    transition: transform 300ms ease-out;
+    transition: transform 300ms ease-out, color 300ms ease-out;
     transform-origin: left center;
   }
   .nav-links {
@@ -100,7 +153,79 @@
     transition: left .22s ease-out, width .22s ease-out, opacity .18s ease-out;
     pointer-events: none;
   }
+
+  /* ── HAMBURGER ── */
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    padding: 9px;
+    background: none; border: none;
+    cursor: pointer;
+    position: relative; z-index: 1;
+  }
+  .bl {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--txt);
+    border-radius: 2px;
+    transform-origin: center;
+    transition:
+      transform  320ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity    200ms ease-out,
+      background 300ms ease-out;
+  }
+  /* 3 lines → X: line 1 baja 7px y rota, line 2 desaparece, line 3 sube 7px y rota */
+  .nav-burger.open .bl:nth-child(1) { transform: translateY(7px)  rotate(45deg);  }
+  .nav-burger.open .bl:nth-child(2) { opacity: 0; transform: scaleX(0);           }
+  .nav-burger.open .bl:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── MOBILE OVERLAY ── */
+  .nav-mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease-out;
+  }
+  .nav-mobile.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-mobile-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .nm-link {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 11vw, 52px);
+    color: rgba(255,255,255,.38);
+    line-height: 1.2;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    transition: color 200ms ease-out, padding-left 220ms ease-out;
+  }
+  .nm-link:hover { color: rgba(255,255,255,.9); padding-left: 14px; }
+  .nm-cta {
+    color: var(--accent) !important;
+    border-bottom: none;
+    margin-top: 14px;
+  }
+  .nm-cta:hover { color: var(--accent-h) !important; }
+
+  /* ── RESPONSIVE ── */
   @media (max-width: 640px) {
-    .nav-links li:not(:last-child) { display: none; }
+    .nav-links  { display: none; }
+    .nav-burger { display: flex; }
   }
 </style>

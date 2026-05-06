@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\ETKAM\\\\Desktop\\\\ALLDZ-SYSTEMS\\\\portafolio\\\\portafolio-web\" /s /b)"
+    ]
+  }
+}

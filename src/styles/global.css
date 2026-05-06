@@ -47,17 +47,17 @@ body::after {
 
 /* ── DESIGN TOKENS (also available via var()) ── */
 :root {
-  --bg:       #FAFAFA;
-  --bg-alt:   #F3F4F6;
-  --bg-dark:  #1B1F2E;
-  --bg-darker:#13172A;
-  --txt:      #1B1F2E;
-  --txt-2:    #5A5F72;
-  --txt-3:    #9BA3B5;
-  --accent:   #C8922A;
-  --accent-h: #A87622;
-  --border:   #E5E7EC;
-  --white:    #FFFFFF;
+  --bg:        var(--color-sand);
+  --bg-alt:    var(--color-sand-alt);
+  --bg-dark:   var(--color-navy);
+  --bg-darker: var(--color-navy-dark);
+  --txt:       var(--color-navy);
+  --txt-2:     var(--color-secondary);
+  --txt-3:     var(--color-muted);
+  --accent:    var(--color-amber);
+  --accent-h:  var(--color-amber-h);
+  --border:    var(--color-border);
+  --white:     #FFFFFF;
   --sh:       0 4px 24px rgba(27,31,46,.08);
   --sh-lg:    0 16px 48px rgba(27,31,46,.14);
   --ease:     300ms ease-out;
