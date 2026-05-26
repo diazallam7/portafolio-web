@@ -1,297 +1,167 @@
 ---
-import WhatsAppIcon from './WhatsAppIcon.astro';
-
-const groups = [
-  {
-    label: 'Vista general',
-    modules: ['Panel de control', 'Gestión de clientes', 'Finanzas y caja'],
-    shot: '/erp/erp1.png',
-    alt: 'ERP — Panel de control',
-    url: 'alldz-systems.site/dashboard',
-  },
-  {
-    label: 'Operaciones',
-    modules: ['Punto de venta (POS)', 'Control de inventario', 'Compras y proveedores'],
-    shot: '/erp/erp2.png',
-    alt: 'ERP — Punto de venta',
-    url: 'alldz-systems.site/pos',
-  },
-  {
-    label: 'Control y configuración',
-    modules: ['Facturación SIFEN', 'Reportes completos', 'Auditoría y logs', 'Usuarios y roles'],
-    shot: '/erp/erp3.png',
-    alt: 'ERP — Reportes',
-    url: 'alldz-systems.site/reportes',
-  },
-];
 ---
-
 <section id="erp">
   <div class="container">
 
-    <div class="erp-header reveal">
-      <p class="sec-label">Producto propio</p>
-      <h2 class="sec-title">Nuestro ERP — listo para tu negocio</h2>
-      <p class="sec-sub">Sistema completo y modular desarrollado desde cero. Se adapta a distintos tipos de negocio sin arrancar de cero cada vez.</p>
-    </div>
+    <div class="erp-teaser reveal">
+      <!-- texto izquierda -->
+      <div class="erp-teaser-body">
+        <p class="sec-label">Producto propio</p>
+        <h2 class="sec-title">Nuestro ERP —<br />listo para tu negocio</h2>
+        <p class="sec-sub">Sistema completo y modular desarrollado desde cero. POS, stock, clientes, facturación SIFEN y más. Se adapta a distintos rubros sin arrancar de cero cada vez.</p>
 
-    <div class="erp-inner">
+        <ul class="erp-bullets">
+          <li><span class="bull-dot"></span>Punto de venta (POS)</li>
+          <li><span class="bull-dot"></span>Control de inventario</li>
+          <li><span class="bull-dot"></span>Facturación SIFEN integrada</li>
+          <li><span class="bull-dot"></span>Reportes y auditoría completa</li>
+        </ul>
 
-      <!-- LEFT: tabs clickeables -->
-      <div class="erp-tabs">
-        <div class="erp-groups">
-          {groups.map((g, i) => (
-            <button
-              class={`erp-group ${i === 0 ? 'active' : ''}`}
-              data-group={i}
-              type="button"
-            >
-              <div class="group-header">
-                <span class="group-idx">{String(i + 1).padStart(2, '0')}</span>
-                <span class="group-name">{g.label}</span>
-                <span class="group-chevron" aria-hidden="true">
-                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <path d="M9 18l6-6-6-6"/>
-                  </svg>
-                </span>
-              </div>
-              <div class="group-modules">
-                {g.modules.map(m => (
-                  <div class="erp-mod">
-                    <span class="mod-dot"></span>
-                    {m}
-                  </div>
-                ))}
-              </div>
-            </button>
-          ))}
-        </div>
-
-        <div class="erp-cta">
-          <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
-            <WhatsAppIcon size={18} />
-            <span>Consultar sobre el ERP</span>
-          </a>
-        </div>
+        <a href="/erp" class="erp-teaser-link btn-primary">
+          <span>Ver el ERP completo</span>
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
 
-      <!-- RIGHT: browser mockup con crossfade -->
-      <div class="erp-visual">
-        <div class="browser erp-browser">
+      <!-- preview derecha -->
+      <div class="erp-teaser-visual">
+        <div class="browser erp-preview-browser">
           <div class="browser-bar">
             <div class="b-dots"><span></span><span></span><span></span></div>
-            <div class="b-url" id="erp-url">{groups[0].url}</div>
+            <div class="b-url">alldz-systems.site/dashboard</div>
           </div>
-          <div class="erp-shots">
-            {groups.map((g, i) => (
-              <img
-                src={g.shot}
-                alt={g.alt}
-                loading="lazy"
-                class={`erp-shot ${i === 0 ? 'active' : ''}`}
-                data-shot={i}
-              />
-            ))}
-          </div>
+          <img src="/erp/erp1.png" alt="ERP Alldz Systems — Panel de control" loading="lazy" />
         </div>
-        <!-- indicadores de paso -->
-        <div class="erp-dots" role="tablist" aria-label="Sección activa">
-          {groups.map((g, i) => (
-            <button
-              class={`erp-dot ${i === 0 ? 'active' : ''}`}
-              data-dot={i}
-              type="button"
-              role="tab"
-              aria-label={`Ver ${g.label}`}
-            ></button>
-          ))}
-        </div>
+        <div class="erp-teaser-glow" aria-hidden="true"></div>
       </div>
-
     </div>
+
   </div>
 </section>
 
 <script>
-  const groupBtns = document.querySelectorAll<HTMLElement>('.erp-group');
-  const shots     = document.querySelectorAll<HTMLElement>('.erp-shot');
-  const dotBtns   = document.querySelectorAll<HTMLElement>('.erp-dot');
-  const urlEl     = document.getElementById('erp-url')!;
-
-  const urls = ['alldz-systems.site/dashboard', 'alldz-systems.site/pos', 'alldz-systems.site/reportes'];
-  let current = 0;
-
-  function setActive(idx: number) {
-    if (idx === current) return;
-    current = idx;
-    groupBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
-    shots.forEach((s, i)     => s.classList.toggle('active', i === idx));
-    dotBtns.forEach((d, i)   => d.classList.toggle('active', i === idx));
-    urlEl.textContent = urls[idx];
-  }
-
-  groupBtns.forEach((btn, i) => btn.addEventListener('click', () => setActive(i)));
-  dotBtns.forEach((dot, i)   => dot.addEventListener('click', () => setActive(i)));
-
-  // Scroll reveal del header
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  }, { threshold: 0.1 }).observe(document.querySelector('#erp .erp-header')!);
+  document.addEventListener('astro:page-load', () => {
+    const el = document.querySelector('#erp .erp-teaser');
+    if (!el) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    }, { threshold: 0.08 }).observe(el);
+  });
 </script>
 
 <style>
   #erp {
     padding: 128px 0;
-    background: var(--bg);
+    background: var(--bg-dark);
+    position: relative;
   }
 
-  .erp-header { margin-bottom: 64px; }
+  /* fade edges para transición suave desde/hacia secciones claras */
+  #erp::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, var(--bg-alt), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+  #erp::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--bg-alt), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
 
-  .erp-inner {
+  .erp-teaser {
     display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    grid-template-columns: 1fr 1.2fr;
     gap: 64px;
-    align-items: start;
+    align-items: center;
+    position: relative;
+    z-index: 1;
   }
 
-  /* ── TABS (grupos clickeables) ── */
-  .erp-groups {
+  .erp-teaser-body {
     display: flex;
     flex-direction: column;
-    margin-bottom: 36px;
+    position: relative;
   }
-  .erp-group {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    border-left: 2px solid var(--border);
-    padding: 16px 20px;
-    cursor: pointer;
-    transition: border-color 280ms ease-out, background 200ms;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
-  .erp-group:hover { background: var(--bg-alt); }
-  .erp-group.active {
-    border-left-color: var(--accent);
-    background: var(--bg-alt);
+  /* glow ambiental detrás del texto */
+  .erp-teaser-body::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,146,42,.1) 0%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
   }
 
-  .group-header {
+  /* text overrides para fondo oscuro */
+  .erp-teaser-body .sec-title { color: var(--white); }
+  .erp-teaser-body .sec-sub   { color: rgba(255,255,255,.58); margin-bottom: 28px; }
+
+  .erp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .erp-bullets li {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,.82);
   }
-  .group-idx {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--accent);
-    opacity: 0;
-    transition: opacity 280ms;
-    min-width: 20px;
-  }
-  .erp-group.active .group-idx { opacity: 1; }
-
-  .group-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--txt-3);
-    transition: color 280ms;
-    flex: 1;
-  }
-  .erp-group:hover .group-name  { color: var(--txt-2); }
-  .erp-group.active .group-name { color: var(--txt); }
-
-  .group-chevron {
-    display: flex;
-    align-items: center;
-    color: var(--txt-3);
-    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), color 280ms;
-  }
-  .erp-group.active .group-chevron {
-    transform: rotate(90deg);
-    color: var(--accent);
-  }
-
-  .group-modules {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height .38s cubic-bezier(0.16, 1, 0.3, 1), margin-top .38s;
-  }
-  .erp-group.active .group-modules {
-    max-height: 200px;
-    margin-top: 12px;
-  }
-  .erp-mod {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--txt-2);
-    padding: 4px 0;
-  }
-  .mod-dot {
-    width: 5px; height: 5px;
+  .bull-dot {
+    width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
   }
 
-  /* ── VISUAL ── */
-  .erp-visual { position: relative; }
-  .erp-browser { position: relative; }
-
-  .erp-shots {
-    position: relative;
-    background: #1e2236;
-    min-height: 280px;
+  .erp-teaser-link {
+    align-self: flex-start;
+    transition: transform var(--ease), box-shadow var(--ease) !important;
   }
-  .erp-shot {
-    display: block;
-    width: 100%;
+  .erp-teaser-link:hover {
+    box-shadow: 0 0 28px rgba(200,146,42,.45);
+  }
+
+  /* visual */
+  .erp-teaser-visual { position: relative; }
+  .erp-preview-browser {
+    box-shadow:
+      0 24px 64px rgba(0,0,0,.55),
+      0 0 0 1px rgba(255,255,255,.07);
+  }
+  .erp-preview-browser img { width: 100%; display: block; }
+
+  /* browser bar se diferencia del fondo con borde inferior */
+  .erp-preview-browser .browser-bar {
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+
+  .erp-teaser-glow {
     position: absolute;
-    top: 0; left: 0;
-    opacity: 0;
-    transition: opacity .4s ease-out, transform .4s ease-out;
-    transform: scale(1.025);
-  }
-  .erp-shot:first-child { position: relative; }
-  .erp-shot.active {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 1;
+    bottom: -48px; right: -32px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(200,146,42,.32) 0%, transparent 70%);
+    pointer-events: none;
+    border-radius: 50%;
   }
 
-  /* ── DOTS (indicadores de paso) ── */
-  .erp-dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 14px;
-  }
-  .erp-dot {
-    height: 6px;
-    width: 6px;
-    border-radius: 3px;
-    background: var(--border);
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: background 300ms, width 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .erp-dot:hover   { background: var(--txt-3); }
-  .erp-dot.active  { background: var(--accent); width: 22px; }
-
-  /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    .erp-inner { grid-template-columns: 1fr; gap: 40px; }
-    .erp-visual { order: -1; }
-  }
-  @media (max-width: 640px) {
-    .erp-dots { display: none; }
+    .erp-teaser {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
   }
 </style>

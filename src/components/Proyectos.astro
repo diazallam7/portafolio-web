@@ -2,13 +2,20 @@
 ---
 <section id="proyectos">
   <div class="container">
+
     <div class="proy-header reveal">
-      <p class="sec-label">Proyectos</p>
-      <h2 class="sec-title">Negocios que ya trabajan con nosotros</h2>
-      <p class="sec-sub">Cada sistema fue diseñado desde cero para la operación específica de cada cliente. No hay dos iguales.</p>
+      <div class="proy-header-text">
+        <p class="sec-label">Proyectos</p>
+        <h2 class="sec-title">Negocios que ya trabajan con nosotros</h2>
+        <p class="sec-sub">Cada sistema fue diseñado desde cero para la operación específica de cada cliente.</p>
+      </div>
+      <a href="/proyectos" class="btn-ghost proy-ver-todos">
+        Ver todos los proyectos
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
 
-    <!-- Topanga: full width horizontal -->
+    <!-- Topanga: wide -->
     <div class="proy-wide reveal" data-spotlight>
       <div class="proy-wide-shot">
         <img src="/logins/topanga.png" alt="Sistema Topanga Bistró" loading="lazy" />
@@ -29,49 +36,7 @@
       </div>
     </div>
 
-    <!-- Espléndido + Medina: 2 columns -->
-    <div class="proy-duo">
-      <div class="proy-card reveal" data-spotlight>
-        <div class="proy-shot">
-          <img src="/logins/esplendido.png" alt="Sistema Espléndido" loading="lazy" />
-          <span class="tipo-badge">Sistema de gestión</span>
-        </div>
-        <div class="proy-body">
-          <div class="proy-meta">
-            <img src="/logos/esplendido.jpg" alt="Espléndido" class="proy-logo" />
-            <span class="proy-sector">Diseño y confort</span>
-          </div>
-          <p class="proy-desc">Una solución adaptada a su operación. Hoy trabajan con información más clara y organizada para tomar mejores decisiones.</p>
-          <div class="tags">
-            <span class="tag">Ventas</span>
-            <span class="tag">Stock</span>
-            <span class="tag">Clientes</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="proy-card reveal reveal-d1" data-spotlight>
-        <div class="proy-shot">
-          <img src="/logins/medina.png" alt="Sastrería Medina" loading="lazy" />
-          <span class="tipo-badge">Sistema de gestión</span>
-        </div>
-        <div class="proy-body">
-          <div class="proy-meta">
-            <img src="/logos/medina.jpg" alt="Sastrería Medina" class="proy-logo" style="border-radius:4px" />
-            <span class="proy-sector">Sastrería</span>
-          </div>
-          <p class="proy-desc">Gestión especializada para alquileres y reservas de indumentaria. Control de entradas, salidas y devoluciones en tiempo real.</p>
-          <div class="tags">
-            <span class="tag">Stock</span>
-            <span class="tag">Reservas</span>
-            <span class="tag">Alquileres</span>
-            <span class="tag">Devoluciones</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Halu: full width dark -->
+    <!-- Halu: wide dark -->
     <div class="proy-wide proy-wide--dark reveal" data-spotlight>
       <div class="proy-wide-shot">
         <img src="/logins/halu.png" alt="Halu — Sitio web" loading="lazy" />
@@ -95,27 +60,36 @@
       </div>
     </div>
 
+    <!-- CTA ver todos -->
+    <div class="proy-footer-cta reveal">
+      <a href="/proyectos" class="btn-primary">
+        Ver todos los proyectos
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
   </div>
 </section>
 
 <script>
-  // Spotlight card effect: radial gradient follows cursor
-  document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach(card => {
-    card.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach(card => {
+      card.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--mx', '-9999px');
+        card.style.setProperty('--my', '-9999px');
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.setProperty('--mx', '-9999px');
-      card.style.setProperty('--my', '-9999px');
-    });
-  });
 
-  document.querySelectorAll('#proyectos .reveal').forEach(el => {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    }, { threshold: 0.06 }).observe(el);
+    document.querySelectorAll('#proyectos .reveal').forEach(el => {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      }, { threshold: 0.06 }).observe(el);
+    });
   });
 </script>
 
@@ -124,29 +98,29 @@
     padding: 128px 0;
     background: var(--bg-alt);
   }
-  .proy-header { margin-bottom: 56px; }
 
-  /* spotlight effect via pseudo-element */
+  .proy-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+  .proy-ver-todos { white-space: nowrap; }
+
   [data-spotlight] {
-    --mx: -9999px;
-    --my: -9999px;
+    --mx: -9999px; --my: -9999px;
     position: relative;
   }
   [data-spotlight]::after {
     content: '';
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     border-radius: inherit;
-    background: radial-gradient(
-      500px circle at var(--mx) var(--my),
-      rgba(200,146,42,.08),
-      transparent 45%
-    );
-    pointer-events: none;
-    z-index: 2;
+    background: radial-gradient(500px circle at var(--mx) var(--my), rgba(200,146,42,.08), transparent 45%);
+    pointer-events: none; z-index: 2;
   }
 
-  /* ── WIDE CARD (Topanga / Halu) ── */
   .proy-wide {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -157,142 +131,54 @@
     margin-bottom: 20px;
     transition: box-shadow 300ms, transform 300ms;
   }
-  .proy-wide:hover {
-    box-shadow: var(--sh-lg);
-    transform: translateY(-4px);
-  }
+  .proy-wide:hover { box-shadow: var(--sh-lg); transform: translateY(-4px); }
+
   .proy-wide-shot {
-    position: relative;
-    overflow: hidden;
-    background: #1e2236;
-    min-height: 320px;
+    position: relative; overflow: hidden;
+    background: #1e2236; min-height: 320px;
   }
-  .proy-wide-shot img {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: top;
-  }
-  .proy-wide-body {
-    padding: 48px 44px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  .proy-wide-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  /* Halu dark variant */
-  .proy-wide--dark {
-    background: #0f1118;
-    grid-template-columns: 1fr 1fr;
-  }
-  .proy-wide--dark .proy-wide-shot {
-    order: 0;
-  }
-  .proy-wide--dark .proy-wide-body {
-    background: var(--white);
-  }
+  .proy-wide-body { padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; }
 
-  /* ── DUO GRID ── */
-  .proy-duo {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-bottom: 20px;
-  }
-  .proy-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--sh);
-    transition: transform 300ms, box-shadow 300ms;
-  }
-  .proy-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--sh-lg);
-  }
-  .proy-shot {
-    position: relative;
-    overflow: hidden;
-    background: #1e2236;
-    aspect-ratio: 16/9;
-  }
-  .proy-shot img {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: top;
-  }
-  .proy-body { padding: 28px 30px 32px; }
+  .proy-wide--dark { background: #0f1118; grid-template-columns: 1fr 1fr; }
+  .proy-wide--dark .proy-wide-body { background: var(--white); }
 
-  /* placeholder (Medina) */
-  .proy-placeholder {
-    width: 100%; height: 100%;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 14px;
-    background: linear-gradient(135deg, #1B1F2E, #252A3D);
-  }
-  .placeholder-logo {
-    height: 48px; width: auto;
-    filter: brightness(0) invert(1);
-    opacity: .5;
-  }
-  .proy-placeholder span {
-    font-family: var(--font-mono);
-    font-size: 10px; color: rgba(255,255,255,.28);
-    text-transform: uppercase; letter-spacing: .08em;
-  }
-
-  /* badge */
   .tipo-badge {
     position: absolute; top: 12px; right: 12px;
-    background: rgba(255,255,255,.1);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,.14);
-    border-radius: 100px; padding: 4px 12px;
-    font-family: var(--font-mono);
+    background: rgba(255,255,255,.1); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 100px;
+    padding: 4px 12px; font-family: var(--font-mono);
     font-size: 10px; color: rgba(255,255,255,.65);
-    letter-spacing: .05em; text-transform: uppercase;
-    z-index: 1;
+    letter-spacing: .05em; text-transform: uppercase; z-index: 1;
   }
 
-  /* meta */
-  .proy-meta {
-    display: flex; align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .proy-logo {
-    height: 36px; width: auto;
-    object-fit: contain; object-position: left;
-  }
-  .proy-sector {
-    font-family: var(--font-mono);
-    font-size: 10px; color: var(--txt-3);
-    text-transform: uppercase; letter-spacing: .07em;
-  }
-  .proy-desc {
-    font-size: 14px; color: var(--txt-2);
-    line-height: 1.7; margin-bottom: 18px;
-  }
-  /* tags */
+  .proy-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .proy-logo { height: 36px; width: auto; object-fit: contain; object-position: left; }
+  .proy-sector { font-family: var(--font-mono); font-size: 10px; color: var(--txt-3); text-transform: uppercase; letter-spacing: .07em; }
+  .proy-desc { font-size: 14px; color: var(--txt-2); line-height: 1.7; margin-bottom: 18px; }
+
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    background: var(--bg-alt); color: var(--txt-2);
-    border-radius: 100px; padding: 4px 12px;
-    font-size: 12px; font-weight: 500;
-  }
+  .tag { background: var(--bg-alt); color: var(--txt-2); border-radius: 100px; padding: 4px 12px; font-size: 12px; font-weight: 500; }
+
   .proy-link {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 13px; font-weight: 500;
-    color: rgba(200,146,42,.9);
-    margin-top: 14px;
-    border-bottom: 1px solid transparent;
-    transition: border-color 300ms;
-    width: fit-content;
+    font-size: 13px; font-weight: 500; color: rgba(200,146,42,.9);
+    margin-top: 14px; border-bottom: 1px solid transparent;
+    transition: border-color 300ms; width: fit-content;
   }
   .proy-link:hover { border-color: var(--accent); }
+
+  .proy-footer-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+  }
 
   @media (max-width: 900px) {
     .proy-wide { grid-template-columns: 1fr; }
     .proy-wide-shot { min-height: 220px; aspect-ratio: 16/7; }
     .proy-wide-body { padding: 28px 24px; }
-    .proy-duo { grid-template-columns: 1fr; }
+    .proy-header { flex-direction: column; align-items: flex-start; }
   }
 </style>

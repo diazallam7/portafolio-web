@@ -1,15 +1,28 @@
 ---
+interface Props { darkHero?: boolean; }
+const { darkHero = false } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/erp',       label: 'ERP'       },
+];
 ---
-<nav id="nav">
+<nav id="nav" class={darkHero ? 'dark-hero' : ''}>
   <div class="container">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
+      <a href="/" class="nav-logo">
         <span class="nav-logo-text">Alldz Systems</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-        <li><a href="#erp" class="nav-link">ERP</a></li>
-        <li><a href="#contacto" class="nav-link nav-cta">Contacto</a></li>
+        {links.map(l => (
+          <li>
+            <a
+              href={l.href}
+              class={`nav-link${path.startsWith(l.href) ? ' active' : ''}`}
+            >{l.label}</a>
+          </li>
+        ))}
+        <li><a href="/#contacto" class="nav-link nav-cta">Contacto</a></li>
       </ul>
       <button class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false">
         <span class="bl"></span>
@@ -23,69 +36,84 @@
 
 <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
   <ul class="nav-mobile-list">
-    <li><a href="#proyectos" class="nm-link">Proyectos</a></li>
-    <li><a href="#erp" class="nm-link">ERP</a></li>
-    <li><a href="#contacto" class="nm-link nm-cta">Contacto</a></li>
+    {links.map(l => (
+      <li>
+        <a
+          href={l.href}
+          class={`nm-link${path.startsWith(l.href) ? ' nm-active' : ''}`}
+        >{l.label}</a>
+      </li>
+    ))}
+    <li><a href="/#contacto" class="nm-link nm-cta">Contacto</a></li>
   </ul>
 </div>
 
 <script>
-  const nav    = document.getElementById('nav')!;
-  const logo   = nav.querySelector('.nav-logo-text') as HTMLElement;
-  const links  = nav.querySelectorAll<HTMLElement>('.nav-link:not(.nav-cta)');
-  const ind    = nav.querySelector<HTMLElement>('.nav-indicator')!;
-  const navEl  = nav.querySelector<HTMLElement>('.nav-links')!;
-  const inner  = nav.querySelector<HTMLElement>('.nav-inner')!;
-  const burger = document.getElementById('nav-burger') as HTMLButtonElement;
-  const mobile = document.getElementById('nav-mobile')!;
+  let navAc = new AbortController();
 
-  // Scroll: compact nav + logo scale
-  window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY > 24;
-    nav.classList.toggle('scrolled', scrolled);
-    if (!nav.classList.contains('menu-open')) {
-      logo.style.transform = scrolled ? 'scale(0.93)' : 'scale(1)';
-    }
-  }, { passive: true });
+  document.addEventListener('astro:before-swap', () => {
+    navAc.abort();
+    navAc = new AbortController();
+  });
 
-  // Sliding underline indicator — posición relativa a nav-inner (fix)
-  links.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      const lr = link.getBoundingClientRect();
-      const ir = inner.getBoundingClientRect();
-      ind.style.width   = `${lr.width}px`;
-      ind.style.left    = `${lr.left - ir.left}px`;
-      ind.style.opacity = '1';
+  document.addEventListener('astro:page-load', () => {
+    const nav = document.getElementById('nav');
+    if (!nav) return;
+
+    const logo   = nav.querySelector('.nav-logo-text') as HTMLElement;
+    const links  = nav.querySelectorAll<HTMLElement>('.nav-link:not(.nav-cta)');
+    const ind    = nav.querySelector<HTMLElement>('.nav-indicator')!;
+    const navEl  = nav.querySelector<HTMLElement>('.nav-links')!;
+    const inner  = nav.querySelector<HTMLElement>('.nav-inner')!;
+    const burger = document.getElementById('nav-burger') as HTMLButtonElement;
+    const mobile = document.getElementById('nav-mobile')!;
+    const { signal } = navAc;
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 24;
+      nav.classList.toggle('scrolled', scrolled);
+      if (!nav.classList.contains('menu-open')) {
+        logo.style.transform = scrolled ? 'scale(0.93)' : 'scale(1)';
+      }
+    }, { passive: true, signal });
+
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        const lr = link.getBoundingClientRect();
+        const ir = inner.getBoundingClientRect();
+        ind.style.width   = `${lr.width}px`;
+        ind.style.left    = `${lr.left - ir.left}px`;
+        ind.style.opacity = '1';
+      });
     });
+    navEl.addEventListener('mouseleave', () => { ind.style.opacity = '0'; });
+
+    const openMenu = () => {
+      nav.classList.add('menu-open');
+      mobile.classList.add('open');
+      mobile.setAttribute('aria-hidden', 'false');
+      burger.classList.add('open');
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Cerrar menú');
+      document.body.style.overflow = 'hidden';
+    };
+    const closeMenu = () => {
+      nav.classList.remove('menu-open');
+      mobile.classList.remove('open');
+      mobile.setAttribute('aria-hidden', 'true');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Abrir menú');
+      document.body.style.overflow = '';
+    };
+
+    burger.addEventListener('click', () => {
+      mobile.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    mobile.querySelectorAll('.nm-link').forEach(l => l.addEventListener('click', closeMenu));
+    window.addEventListener('resize', () => { if (window.innerWidth > 640) closeMenu(); }, { signal });
   });
-  navEl.addEventListener('mouseleave', () => { ind.style.opacity = '0'; });
-
-  // Hamburger / mobile menu
-  const openMenu = () => {
-    nav.classList.add('menu-open');
-    mobile.classList.add('open');
-    mobile.setAttribute('aria-hidden', 'false');
-    burger.classList.add('open');
-    burger.setAttribute('aria-expanded', 'true');
-    burger.setAttribute('aria-label', 'Cerrar menú');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeMenu = () => {
-    nav.classList.remove('menu-open');
-    mobile.classList.remove('open');
-    mobile.setAttribute('aria-hidden', 'true');
-    burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', 'Abrir menú');
-    document.body.style.overflow = '';
-  };
-
-  burger.addEventListener('click', () => {
-    mobile.classList.contains('open') ? closeMenu() : openMenu();
-  });
-
-  mobile.querySelectorAll('.nm-link').forEach(l => l.addEventListener('click', closeMenu));
-  window.addEventListener('resize', () => { if (window.innerWidth > 640) closeMenu(); });
 </script>
 
 <style>
@@ -101,6 +129,24 @@
     -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 1px 0 var(--border);
   }
+  /* ── DARK HERO VARIANT (ej: /erp) ── */
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-logo-text { color: rgba(255,255,255,.88); }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-link       { color: rgba(255,255,255,.55); }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-link:hover { color: rgba(255,255,255,.95); }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-link.active { color: rgba(255,255,255,.95); font-weight: 600; }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-cta {
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.88) !important;
+    border: 1px solid rgba(255,255,255,.18);
+    transition: background 300ms ease-out, border-color 300ms ease-out !important;
+  }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .nav-cta:hover {
+    background: rgba(255,255,255,.18);
+    border-color: rgba(255,255,255,.3);
+    opacity: 1 !important;
+  }
+  nav.dark-hero:not(.scrolled):not(.menu-open) .bl { background: rgba(255,255,255,.75); }
+
   nav.menu-open {
     background: var(--bg-dark);
     box-shadow: none;
@@ -134,6 +180,7 @@
     transition: color 300ms ease-out;
   }
   .nav-link:hover { color: var(--txt); }
+  .nav-link.active { color: var(--txt); font-weight: 600; }
   .nav-cta {
     background: var(--txt);
     color: var(--white) !important;
@@ -215,7 +262,8 @@
     border-bottom: 1px solid rgba(255,255,255,.07);
     transition: color 200ms ease-out, padding-left 220ms ease-out;
   }
-  .nm-link:hover { color: rgba(255,255,255,.9); padding-left: 14px; }
+  .nm-link:hover  { color: rgba(255,255,255,.9); padding-left: 14px; }
+  .nm-link.nm-active { color: rgba(255,255,255,.9); padding-left: 14px; }
   .nm-cta {
     color: var(--accent) !important;
     border-bottom: none;

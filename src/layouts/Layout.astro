@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -28,6 +30,7 @@ const {
     <link rel="canonical"  href="https://alldz-systems.site/" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,5 +38,6 @@ const {
   </head>
   <body>
     <slot />
+    <FloatingWhatsApp />
   </body>
 </html>

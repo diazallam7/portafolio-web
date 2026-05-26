@@ -1,0 +1,129 @@
+---
+const clientes = [
+  { nombre: 'Topanga',           sector: 'Gastronomía',          logo: '/logos/topanga.png' },
+  { nombre: 'Espléndido',        sector: 'Salud y Bienestar',    logo: '/logos/esplendido.png' },
+  { nombre: 'Halu',              sector: 'Perfumería artesanal', logo: '/logos/halu.png' },
+  { nombre: 'Medina',            sector: 'Sastrería',            logo: '/logos/medina.png' },
+  { nombre: 'The English House', sector: 'Educación',            logo: '/logos/teh.png' },
+  { nombre: 'Viviana',           sector: 'Moda',                 logo: '/logos/viviana.png' },
+  { nombre: 'Estilo Tech',       sector: 'Tecnología',           logo: '/logos/tech.png' },
+];
+---
+
+<section id="clientes">
+  <div class="container">
+    <p class="clientes-label">Empresas que ya confían en nosotros</p>
+    <div class="clientes-grid">
+      {clientes.map(c => (
+        <div class="cliente-chip">
+          <div class="chip-logo-area">
+            <img src={c.logo} alt={c.nombre} loading="lazy" />
+          </div>
+          <div class="chip-info">
+            <span class="chip-nombre">{c.nombre}</span>
+            <span class="chip-sector">{c.sector}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #clientes {
+    padding: 56px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .clientes-label {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--txt-3);
+    margin-bottom: 32px;
+  }
+
+  .clientes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .cliente-chip {
+    display: flex;
+    flex-direction: column;
+    width: calc(25% - 8px);
+    min-width: 170px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 250ms ease-out, box-shadow 250ms ease-out;
+  }
+  .cliente-chip:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(200, 146, 42, .1);
+  }
+
+  /* mitad superior — logo */
+  .chip-logo-area {
+    flex: 0 0 auto;
+    height: 100px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .chip-logo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 350ms ease-out;
+  }
+  .cliente-chip:hover .chip-logo-area img {
+    transform: scale(1.04);
+  }
+
+  /* mitad inferior — texto */
+  .chip-info {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 64px;
+    justify-content: center;
+  }
+
+  .chip-nombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--txt);
+    letter-spacing: -.1px;
+  }
+
+  .chip-sector {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--txt-3);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .cliente-chip { width: calc(33.333% - 7px); }
+  }
+
+  @media (max-width: 600px) {
+    .cliente-chip { width: calc(50% - 5px); min-width: 0; }
+  }
+
+  @media (max-width: 380px) {
+    .cliente-chip { width: 100%; }
+  }
+</style>

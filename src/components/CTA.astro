@@ -18,9 +18,13 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
 </section>
 
 <script>
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  }, { threshold: 0.15 }).observe(document.querySelector('#contacto .cta-inner')!);
+  document.addEventListener('astro:page-load', () => {
+    const el = document.querySelector('#contacto .cta-inner');
+    if (!el) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    }, { threshold: 0.15 }).observe(el);
+  });
 </script>
 
 <style>

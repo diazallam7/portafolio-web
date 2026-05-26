@@ -1,0 +1,362 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+
+const proyectos = [
+  {
+    nombre: 'Topanga Bistró',
+    sector: 'Gastronomía',
+    tipo: 'Sistema de gestión',
+    desc: 'Desde el primer día de operaciones, Topanga cuenta con una base organizada para vender, controlar y crecer sin depender de hojas de cálculo.',
+    detalle: 'Implementado antes de la apertura del local. El sistema maneja el punto de venta, el control de stock en tiempo real y la gestión de clientes desde el día 1.',
+    tags: ['Ventas', 'Stock', 'Clientes', 'Reportes'],
+    shot: '/logins/topanga.png',
+    logo: '/logos/topanga.jpg',
+    link: null,
+  },
+  {
+    nombre: 'Espléndido',
+    sector: 'Diseño y confort',
+    tipo: 'Sistema de gestión',
+    desc: 'Una solución adaptada a su operación. Hoy trabajan con información más clara y organizada para tomar mejores decisiones.',
+    detalle: 'Sistema de gestión completo con control de ventas, inventario actualizado en cada movimiento y seguimiento de clientes con historial de compras.',
+    tags: ['Ventas', 'Stock', 'Clientes'],
+    shot: '/logins/esplendido.png',
+    logo: '/logos/esplendido.jpg',
+    link: null,
+  },
+  {
+    nombre: 'Sastrería Medina',
+    sector: 'Sastrería',
+    tipo: 'Sistema de gestión',
+    desc: 'Gestión especializada para alquileres y reservas de indumentaria. Control de entradas, salidas y devoluciones en tiempo real.',
+    detalle: 'Sistema a medida para un rubro muy específico: alquiler de ropa formal. Maneja reservas, disponibilidad, devoluciones y el estado de cada prenda.',
+    tags: ['Stock', 'Reservas', 'Alquileres', 'Devoluciones'],
+    shot: '/logins/medina.png',
+    logo: '/logos/medina.jpg',
+    link: null,
+  },
+  {
+    nombre: 'Halu',
+    sector: 'Perfumería artesanal',
+    tipo: 'Sitio web',
+    desc: 'Plataforma de venta directa con catálogo visual y derivación a WhatsApp. Diseño editorial de lujo adaptado a la identidad de la marca.',
+    detalle: 'Sitio web con catálogo de productos interactivo, integración directa con WhatsApp para cierre de ventas y una identidad visual premium que refleja el lujo artesanal de la marca.',
+    tags: ['Web', 'Catálogo', 'WhatsApp'],
+    shot: '/logins/halu.png',
+    logo: '/logos/halu.jpg',
+    link: 'https://halu.alldz-systems.site/',
+    dark: true,
+  },
+];
+---
+
+<Layout
+  title="Proyectos — Alldz Systems"
+  description="Casos reales de sistemas de gestión y sitios web desarrollados a medida por Alldz Systems para negocios en Paraguay."
+>
+  <Nav />
+
+  <!-- ── HEADER ── -->
+  <section class="proy-header-section">
+    <div class="container">
+      <a href="/" class="back-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <p class="sec-label">Proyectos</p>
+      <h1 class="proy-main-title">Negocios que ya<br />trabajan con nosotros</h1>
+      <p class="proy-main-sub">Cada sistema fue diseñado desde cero para la operación específica de cada cliente. No hay dos iguales.</p>
+    </div>
+  </section>
+
+  <!-- ── GRID ── -->
+  <section class="proy-grid-section">
+    <div class="container">
+      <div class="proy-grid">
+        {proyectos.map((p) => (
+          <article class={`proy-item ${p.dark ? 'proy-item--dark' : ''}`}>
+            <!-- screenshot -->
+            <div class="proy-shot-wrap">
+              <img src={p.shot} alt={`Sistema ${p.nombre}`} loading="lazy" />
+              <span class="tipo-badge">{p.tipo}</span>
+              {p.link && (
+                <a href={p.link} target="_blank" rel="noopener" class="proy-visit" aria-label={`Ver sitio de ${p.nombre}`}>
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Ver sitio
+                </a>
+              )}
+            </div>
+
+            <!-- cuerpo -->
+            <div class="proy-body">
+              <div class="proy-meta">
+                <img src={p.logo} alt={p.nombre} class="proy-logo" />
+                <span class="proy-sector">{p.sector}</span>
+              </div>
+              <h2 class="proy-nombre">{p.nombre}</h2>
+              <p class="proy-desc">{p.desc}</p>
+              <p class="proy-detalle">{p.detalle}</p>
+              <div class="tags">
+                {p.tags.map(t => <span class="tag">{t}</span>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="proy-cta">
+    <div class="container">
+      <div class="proy-cta-inner">
+        <h2 class="proy-cta-title">¿Tu negocio es el próximo?</h2>
+        <p class="proy-cta-sub">Contame qué necesitás y armamos una solución a medida.</p>
+        <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
+          <WhatsAppIcon size={18} />
+          <span>Hablemos por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="proy-footer">
+    <div class="container">
+      <span class="footer-brand">Alldz Systems</span>
+      <span class="footer-copy">© 2026 Alldz Systems. Todos los derechos reservados.</span>
+      <a href="/" class="footer-back">← Volver al inicio</a>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ── HEADER ── */
+  .proy-header-section {
+    padding: 140px 0 80px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--txt-3);
+    letter-spacing: .04em;
+    margin-bottom: 32px;
+    transition: color 250ms;
+  }
+  .back-link:hover { color: var(--txt-2); }
+
+  .proy-main-title {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -.5px;
+    margin-bottom: 20px;
+    margin-top: 8px;
+  }
+  .proy-main-sub {
+    font-size: 18px;
+    color: var(--txt-2);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ── GRID ── */
+  .proy-grid-section {
+    padding: 80px 0 120px;
+    background: var(--bg-alt);
+  }
+  .proy-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .proy-item {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--sh);
+    transition: box-shadow 300ms, transform 300ms;
+  }
+  .proy-item:hover {
+    box-shadow: var(--sh-lg);
+    transform: translateY(-4px);
+  }
+  .proy-item:nth-child(even) {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .proy-item:nth-child(even) .proy-shot-wrap { order: 2; }
+  .proy-item:nth-child(even) .proy-body      { order: 1; }
+
+  .proy-item--dark { background: #0f1118; }
+  .proy-item--dark .proy-body { background: var(--white); }
+
+  /* screenshot */
+  .proy-shot-wrap {
+    position: relative;
+    background: #1e2236;
+    min-height: 360px;
+    overflow: hidden;
+  }
+  .proy-shot-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 500ms ease-out;
+  }
+  .proy-item:hover .proy-shot-wrap img {
+    transform: scale(1.03);
+  }
+
+  .tipo-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,.7);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .proy-visit {
+    position: absolute; top: 16px; right: 16px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px; font-weight: 500;
+    transition: opacity 250ms;
+  }
+  .proy-visit:hover { opacity: .85; }
+
+  /* cuerpo */
+  .proy-body {
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .proy-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .proy-logo {
+    height: 36px; width: auto;
+    object-fit: contain;
+    object-position: left;
+  }
+  .proy-sector {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--txt-3);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+  }
+
+  .proy-nombre {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    letter-spacing: -.2px;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .proy-desc {
+    font-size: 15px;
+    color: var(--txt-2);
+    line-height: 1.72;
+    margin-bottom: 12px;
+  }
+  .proy-detalle {
+    font-size: 14px;
+    color: var(--txt-3);
+    line-height: 1.68;
+    margin-bottom: 24px;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--bg-alt);
+    color: var(--txt-2);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 12px; font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .proy-cta {
+    padding: 96px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .proy-cta-inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .proy-cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3vw, 42px);
+    letter-spacing: -.3px;
+    line-height: 1.15;
+    flex: 1;
+    min-width: 240px;
+  }
+  .proy-cta-sub {
+    font-size: 16px;
+    color: var(--txt-2);
+    flex: 1;
+    min-width: 200px;
+  }
+
+  /* ── FOOTER ── */
+  .proy-footer {
+    padding: 32px 0;
+    background: var(--bg-darker);
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  .proy-footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand { font-weight: 600; font-size: 16px; color: rgba(255,255,255,.6); letter-spacing: -.3px; }
+  .footer-copy  { font-size: 13px; color: rgba(255,255,255,.22); }
+  .footer-back  { font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,.35); transition: color 250ms; }
+  .footer-back:hover { color: rgba(255,255,255,.65); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .proy-item,
+    .proy-item:nth-child(even) {
+      grid-template-columns: 1fr;
+    }
+    .proy-item:nth-child(even) .proy-shot-wrap,
+    .proy-item:nth-child(even) .proy-body { order: unset; }
+    .proy-shot-wrap { min-height: 240px; }
+    .proy-body { padding: 32px 28px; }
+  }
+  @media (max-width: 640px) {
+    .proy-cta-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .proy-footer .container { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>

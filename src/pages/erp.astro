@@ -1,0 +1,418 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+
+const modulos = [
+  {
+    n: '01',
+    label: 'Vista general',
+    title: 'Control total desde un solo lugar',
+    desc: 'El panel centraliza todo lo que necesitás ver de un vistazo: ventas del día, movimientos de caja, estado de clientes y alertas del sistema. Información real, en tiempo real.',
+    features: ['Panel de control', 'Gestión de clientes', 'Finanzas y caja', 'Alertas automáticas'],
+    shot: '/erp/erp1.png',
+    url: 'alldz-systems.site/dashboard',
+  },
+  {
+    n: '02',
+    label: 'Operaciones',
+    title: 'Vendé, controlá y comprá sin fricción',
+    desc: 'El punto de venta está diseñado para ser rápido. El inventario se actualiza solo en cada movimiento. Las compras y proveedores quedan registradas sin trabajo manual extra.',
+    features: ['Punto de venta (POS)', 'Control de inventario', 'Compras y proveedores', 'Alertas de reposición'],
+    shot: '/erp/erp2.png',
+    url: 'alldz-systems.site/pos',
+  },
+  {
+    n: '03',
+    label: 'Control y configuración',
+    title: 'Cumplimiento, reportes y seguridad',
+    desc: 'Facturación electrónica integrada con SIFEN, reportes completos para tomar decisiones, auditoría de cada acción del sistema y control de accesos por roles y usuarios.',
+    features: ['Facturación SIFEN', 'Reportes completos', 'Auditoría y logs', 'Usuarios y roles'],
+    shot: '/erp/erp3.png',
+    url: 'alldz-systems.site/reportes',
+  },
+];
+
+const stats = [
+  { n: '100%', label: 'A medida' },
+  { n: '6+',   label: 'Rubros distintos' },
+  { n: 'SIFEN', label: 'Integrado' },
+  { n: '1 día', label: 'Tiempo de onboarding' },
+];
+---
+
+<Layout
+  title="ERP Alldz Systems — Sistema de gestión para tu negocio"
+  description="Sistema ERP completo y modular: POS, inventario, facturación SIFEN, reportes y más. Desarrollado a medida para cualquier tipo de negocio."
+>
+  <Nav darkHero />
+
+  <!-- ── HERO ── -->
+  <section class="erp-hero">
+    <div class="erp-hero-glow" aria-hidden="true"></div>
+    <div class="container">
+      <a href="/" class="back-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+      <div class="erp-hero-content">
+        <p class="erp-badge">Producto propio</p>
+        <h1 class="erp-hero-h1">El ERP que se adapta<br /><em>a tu negocio.</em></h1>
+        <p class="erp-hero-sub">Sistema completo y modular desarrollado desde cero. Control de ventas, stock, clientes, facturación y más — en una sola plataforma.</p>
+        <div class="erp-hero-actions">
+          <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
+            <WhatsAppIcon size={18} />
+            <span>Consultar precio y demo</span>
+          </a>
+          <a href="#modulos" class="btn-ghost" style="color:rgba(255,255,255,.6); border-color:rgba(255,255,255,.15);">
+            Ver módulos
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <!-- stats row -->
+        <div class="erp-stats">
+          {stats.map(s => (
+            <div class="erp-stat">
+              <span class="erp-stat-n">{s.n}</span>
+              <span class="erp-stat-label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MÓDULOS ── -->
+  <section id="modulos" class="erp-modulos">
+    <div class="container">
+      {modulos.map((m, i) => (
+        <div class={`modulo-row ${i % 2 !== 0 ? 'modulo-row--flip' : ''}`}>
+          <!-- screenshot -->
+          <div class="modulo-visual">
+            <div class="browser">
+              <div class="browser-bar">
+                <div class="b-dots"><span></span><span></span><span></span></div>
+                <div class="b-url">{m.url}</div>
+              </div>
+              <img src={m.shot} alt={`ERP — ${m.label}`} loading="lazy" />
+            </div>
+          </div>
+          <!-- texto -->
+          <div class="modulo-body">
+            <p class="modulo-n">{m.n}</p>
+            <p class="sec-label">{m.label}</p>
+            <h2 class="modulo-title">{m.title}</h2>
+            <p class="modulo-desc">{m.desc}</p>
+            <ul class="modulo-features">
+              {m.features.map(f => (
+                <li>
+                  <span class="feat-dot" aria-hidden="true"></span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section class="erp-cta">
+    <div class="erp-cta-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="erp-cta-inner">
+        <p class="erp-cta-label">Siguiente paso</p>
+        <h2 class="erp-cta-title">¿Querés ver el ERP<br />en acción?</h2>
+        <p class="erp-cta-sub">Contame sobre tu negocio y te mostramos cómo el sistema se adaptaría a tu operación. Sin compromiso.</p>
+        <a href="https://wa.me/595982908467" class="btn-wa" target="_blank" rel="noopener">
+          <WhatsAppIcon size={22} />
+          <span>Hablar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER MÍNIMO ── -->
+  <footer class="erp-footer">
+    <div class="container">
+      <span class="footer-brand">Alldz Systems</span>
+      <span class="footer-copy">© 2026 Alldz Systems. Todos los derechos reservados.</span>
+      <a href="/" class="footer-back">← Volver al inicio</a>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ── HERO ── */
+  .erp-hero {
+    background: var(--bg-darker);
+    padding: 160px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .erp-hero-glow {
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(circle, rgba(200,146,42,.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 48px;
+    transition: color 250ms;
+    font-family: var(--font-mono);
+    letter-spacing: .04em;
+  }
+  .back-link:hover { color: rgba(255,255,255,.65); }
+
+  .erp-hero-content {
+    max-width: 780px;
+  }
+
+  .erp-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .erp-hero-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(44px, 5.5vw, 80px);
+    line-height: 1.08;
+    letter-spacing: -.6px;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .erp-hero-h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .erp-hero-sub {
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.75;
+    color: rgba(255,255,255,.5);
+    max-width: 580px;
+    margin-bottom: 40px;
+  }
+
+  .erp-hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+
+  /* stats */
+  .erp-stats {
+    display: flex;
+    gap: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    flex-wrap: wrap;
+  }
+  .erp-stat { display: flex; flex-direction: column; gap: 4px; }
+  .erp-stat-n {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -.3px;
+  }
+  .erp-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,.35);
+  }
+
+  /* ── MÓDULOS ── */
+  .erp-modulos {
+    padding: 120px 0;
+    background: var(--bg);
+  }
+
+  .modulo-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .modulo-row:first-child { padding-top: 0; }
+  .modulo-row:last-child  { border-bottom: none; padding-bottom: 0; }
+
+  .modulo-row--flip { grid-template-columns: 1fr 1.15fr; }
+  .modulo-row--flip .modulo-visual { order: 2; }
+  .modulo-row--flip .modulo-body   { order: 1; }
+
+  .modulo-visual .browser {
+    box-shadow: var(--sh-lg);
+  }
+  .modulo-visual img {
+    width: 100%;
+    display: block;
+  }
+
+  .modulo-body { display: flex; flex-direction: column; }
+
+  .modulo-n {
+    font-family: var(--font-serif);
+    font-size: 72px;
+    line-height: 1;
+    color: var(--border);
+    margin-bottom: 8px;
+    user-select: none;
+  }
+
+  .modulo-title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.4vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -.3px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .modulo-desc {
+    font-size: 16px;
+    color: var(--txt-2);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .modulo-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .modulo-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--txt);
+  }
+  .feat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── CTA ── */
+  .erp-cta {
+    padding: 120px 0;
+    background: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .erp-cta-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 500px;
+    background: radial-gradient(circle, rgba(200,146,42,.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .erp-cta-inner {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .erp-cta-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255,255,255,.3);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .erp-cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4vw, 56px);
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -.4px;
+    margin-bottom: 18px;
+  }
+  .erp-cta-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,.45);
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    color: var(--txt);
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 16px; font-weight: 600;
+    transition: opacity 300ms, transform 300ms;
+  }
+  .btn-wa:hover { opacity: .92; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  .erp-footer {
+    padding: 32px 0;
+    background: var(--bg-darker);
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  .erp-footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-weight: 600; font-size: 16px;
+    color: rgba(255,255,255,.6);
+    letter-spacing: -.3px;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,.22);
+  }
+  .footer-back {
+    font-size: 13px;
+    color: rgba(255,255,255,.35);
+    transition: color 250ms;
+    font-family: var(--font-mono);
+  }
+  .footer-back:hover { color: rgba(255,255,255,.65); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .modulo-row,
+    .modulo-row--flip {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .modulo-row--flip .modulo-visual { order: 0; }
+    .modulo-row--flip .modulo-body   { order: 1; }
+    .erp-stats { gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .erp-hero { padding: 120px 0 72px; }
+    .erp-stat-n { font-size: 26px; }
+    .erp-footer .container { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
