@@ -13,7 +13,7 @@ const proyectos = [
     tags: ['Ventas', 'Stock', 'Clientes', 'Reportes'],
     shot: '/logins/topanga.png',
     logo: '/logos/topanga.jpg',
-    link: null,
+
   },
   {
     nombre: 'Espléndido',
@@ -24,7 +24,7 @@ const proyectos = [
     tags: ['Ventas', 'Stock', 'Clientes'],
     shot: '/logins/esplendido.png',
     logo: '/logos/esplendido.jpg',
-    link: null,
+
   },
   {
     nombre: 'Sastrería Medina',
@@ -35,7 +35,7 @@ const proyectos = [
     tags: ['Stock', 'Reservas', 'Alquileres', 'Devoluciones'],
     shot: '/logins/medina.png',
     logo: '/logos/medina.jpg',
-    link: null,
+
   },
   {
     nombre: 'Halu',
@@ -46,7 +46,7 @@ const proyectos = [
     tags: ['Web', 'Catálogo', 'WhatsApp'],
     shot: '/logins/halu.png',
     logo: '/logos/halu.jpg',
-    link: null,
+
     dark: true,
   },
   {
@@ -58,8 +58,19 @@ const proyectos = [
     tags: ['Web', 'Catálogo', 'Electrónica'],
     shot: '/logins/tech.png',
     logo: '/logos/estilo_tech.jpg',
-    link: null,
+
     dark: false,
+  },
+  {
+    nombre: 'The English House',
+    sector: 'Educación',
+    tipo: 'Sistema de gestión',
+    desc: 'Control total del instituto: cursos, períodos académicos, alumnos por período y seguimiento de cuotas. Todo en un solo sistema.',
+    detalle: 'Sistema a medida para un instituto de enseñanza de inglés. Gestiona la estructura académica completa: desde los cursos y períodos hasta la matrícula de alumnos y el control de pagos por cuota.',
+    tags: ['Alumnos', 'Cursos', 'Períodos', 'Cuotas'],
+    shot: null,
+    logo: '/logos/the_english_house.jpg',
+
   },
 ];
 ---
@@ -91,14 +102,13 @@ const proyectos = [
           <article class={`proy-item ${p.dark ? 'proy-item--dark' : ''}`}>
             <!-- screenshot -->
             <div class="proy-shot-wrap">
-              <img src={p.shot} alt={`Sistema ${p.nombre}`} loading="lazy" />
+              {p.shot
+                ? <img src={p.shot} alt={`Sistema ${p.nombre}`} loading="lazy" />
+                : <div class="proy-shot-placeholder" aria-hidden="true">
+                    <span class="placeholder-label">Próximamente</span>
+                  </div>
+              }
               <span class="tipo-badge">{p.tipo}</span>
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noopener" class="proy-visit" aria-label={`Ver sitio de ${p.nombre}`}>
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  Ver sitio
-                </a>
-              )}
             </div>
 
             <!-- cuerpo -->
@@ -152,7 +162,8 @@ const proyectos = [
     border-bottom: 1px solid var(--border);
   }
   .back-link {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     gap: 8px;
     font-family: var(--font-mono);
@@ -192,7 +203,7 @@ const proyectos = [
 
   .proy-item {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     background: var(--white);
     border-radius: var(--radius);
     overflow: hidden;
@@ -202,9 +213,6 @@ const proyectos = [
   .proy-item:hover {
     box-shadow: var(--sh-lg);
     transform: translateY(-4px);
-  }
-  .proy-item:nth-child(even) {
-    grid-template-columns: 1fr 1.1fr;
   }
   .proy-item:nth-child(even) .proy-shot-wrap { order: 2; }
   .proy-item:nth-child(even) .proy-body      { order: 1; }
@@ -229,6 +237,31 @@ const proyectos = [
     transform: scale(1.03);
   }
 
+  .proy-shot-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 24px,
+        rgba(255,255,255,.03) 24px,
+        rgba(255,255,255,.03) 25px
+      );
+  }
+  .placeholder-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 8px 18px;
+    border-radius: 100px;
+  }
+
   .tipo-badge {
     position: absolute; top: 16px; left: 16px;
     background: rgba(255,255,255,.1);
@@ -242,18 +275,6 @@ const proyectos = [
     letter-spacing: .05em;
     text-transform: uppercase;
   }
-
-  .proy-visit {
-    position: absolute; top: 16px; right: 16px;
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 100px;
-    padding: 6px 14px;
-    font-size: 12px; font-weight: 500;
-    transition: opacity 250ms;
-  }
-  .proy-visit:hover { opacity: .85; }
 
   /* cuerpo */
   .proy-body {
