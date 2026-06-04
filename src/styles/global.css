@@ -141,9 +141,9 @@ body::after {
   color: var(--txt);
   border-bottom: 1px solid var(--border);
   padding-bottom: 2px;
-  transition: gap var(--ease), border-color var(--ease);
+  transition: gap var(--ease), border-color var(--ease), color var(--ease);
 }
-.btn-ghost:hover { gap: 14px; border-color: var(--txt-3); }
+.btn-ghost:hover { gap: 14px; border-color: var(--accent); color: var(--accent); }
 
 /* ── BROWSER CHROME ── */
 .browser {

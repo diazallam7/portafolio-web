@@ -33,12 +33,6 @@ const modulos = [
   },
 ];
 
-const stats = [
-  { n: '100%', label: 'A medida' },
-  { n: '6+',   label: 'Rubros distintos' },
-  { n: 'SIFEN', label: 'Integrado' },
-  { n: '1 día', label: 'Tiempo de onboarding' },
-];
 ---
 
 <Layout
@@ -60,7 +54,7 @@ const stats = [
         <h1 class="erp-hero-h1">El ERP que se adapta<br /><em>a tu negocio.</em></h1>
         <p class="erp-hero-sub">Sistema completo y modular desarrollado desde cero. Control de ventas, stock, clientes, facturación y más — en una sola plataforma.</p>
         <div class="erp-hero-actions">
-          <a href="https://wa.me/595982908467" class="btn-primary" target="_blank" rel="noopener">
+          <a href="https://wa.me/595995616312?text=Hola%2C%20me%20interesa%20el%20ERP%2C%20quiero%20una%20demo" class="btn-primary" target="_blank" rel="noopener">
             <WhatsAppIcon size={18} />
             <span>Consultar precio y demo</span>
           </a>
@@ -68,15 +62,6 @@ const stats = [
             Ver módulos
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-        </div>
-        <!-- stats row -->
-        <div class="erp-stats">
-          {stats.map(s => (
-            <div class="erp-stat">
-              <span class="erp-stat-n">{s.n}</span>
-              <span class="erp-stat-label">{s.label}</span>
-            </div>
-          ))}
         </div>
       </div>
     </div>
@@ -125,7 +110,7 @@ const stats = [
         <p class="erp-cta-label">Siguiente paso</p>
         <h2 class="erp-cta-title">¿Querés ver el ERP<br />en acción?</h2>
         <p class="erp-cta-sub">Contame sobre tu negocio y te mostramos cómo el sistema se adaptaría a tu operación. Sin compromiso.</p>
-        <a href="https://wa.me/595982908467" class="btn-wa" target="_blank" rel="noopener">
+        <a href="https://wa.me/595995616312?text=Hola%2C%20me%20interesa%20el%20ERP%2C%20quiero%20una%20demo" class="btn-wa" target="_blank" rel="noopener">
           <WhatsAppIcon size={22} />
           <span>Hablar por WhatsApp</span>
         </a>
@@ -214,28 +199,7 @@ const stats = [
     gap: 20px;
     align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 64px;
-  }
-
-  /* stats */
-  .erp-stats {
-    display: flex;
-    gap: 48px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255,255,255,.08);
-    flex-wrap: wrap;
-  }
-  .erp-stat { display: flex; flex-direction: column; gap: 4px; }
-  .erp-stat-n {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    color: #fff;
-    line-height: 1;
-    letter-spacing: -.3px;
-  }
-  .erp-stat-label {
-    font-size: 13px;
-    color: rgba(255,255,255,.35);
+    margin-bottom: 0;
   }
 
   /* ── MÓDULOS ── */
@@ -409,7 +373,6 @@ const stats = [
     }
     .modulo-row--flip .modulo-visual { order: 0; }
     .modulo-row--flip .modulo-body   { order: 1; }
-    .erp-stats { gap: 32px; }
   }
   @media (max-width: 640px) {
     .erp-hero { padding: 120px 0 72px; }

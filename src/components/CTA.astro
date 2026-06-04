@@ -2,14 +2,13 @@
 import WhatsAppIcon from './WhatsAppIcon.astro';
 ---
 <section id="contacto">
-  <div class="cta-fade-top" aria-hidden="true"></div>
   <div class="cta-glow" aria-hidden="true"></div>
   <div class="container">
     <div class="cta-inner reveal">
       <p class="cta-label">Siguiente paso</p>
       <h2 class="cta-title">¿Listo para ordenar<br />tu negocio?</h2>
       <p class="cta-sub">Contame qué necesitás y vemos cómo resolverlo. Sin compromiso.</p>
-      <a href="https://wa.me/595982908467" class="btn-wa" target="_blank" rel="noopener">
+      <a href="https://wa.me/595995616312?text=Hola%2C%20quiero%20hablar%20sobre%20un%20proyecto%20a%20medida" class="btn-wa" target="_blank" rel="noopener">
         <WhatsAppIcon size={22} />
         <span>Hablar por WhatsApp</span>
       </a>
@@ -32,26 +31,12 @@ import WhatsAppIcon from './WhatsAppIcon.astro';
     padding: 128px 0;
     background: var(--bg-dark);
     position: relative;
-  }
-  /* gradient que suaviza el corte abrupto con la sección anterior */
-  .cta-fade-top {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 96px;
-    background: linear-gradient(to bottom, var(--bg), transparent);
-    pointer-events: none;
-    z-index: 1;
-  }
-  /* atmospheric radial glow in center */
-  @keyframes glow-breathe {
-    0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 1;   }
-    50%       { transform: translate(-50%, -50%) scale(1.25); opacity: 0.55; }
+    border-top: 1px solid rgba(255,255,255,.04);
   }
   .cta-glow {
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    animation: glow-breathe 5s ease-in-out infinite;
     width: 600px; height: 600px;
     background: radial-gradient(circle, rgba(200,146,42,.08) 0%, transparent 65%);
     pointer-events: none;
