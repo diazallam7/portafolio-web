@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alldz-systems.site/sitemap-index.xml
