@@ -16,12 +16,23 @@ export function enlaceWhatsApp(texto = "Hola, quiero contarte qué necesita mi n
 export const navegacion = [
   { href: "/servicios", texto: "Servicios" },
   { href: "/como-trabajamos", texto: "Cómo trabajamos" },
+  { href: "/clientes", texto: "Clientes" },
   { href: "/productos", texto: "Productos" },
   { href: "/contacto", texto: "Contacto" },
 ];
 
-/** Rubros donde ya hay sistemas y webs entregados. Se nombran los rubros, nunca los clientes (redacción de productos/portafolio.md en alldz-marketing). */
-export const rubros = ["gastronomía", "comercio", "indumentaria", "educación"];
+/**
+ * Clientes que ya pasaron por Alldz, con permiso del fundador para usar el logo (2026-12-10).
+ * Se cuenta qué se hizo con cada uno. Sin testimonios ni grabaciones: no existen y no se inventan.
+ */
+export const clientes = [
+  { id: "topanga", nombre: "Topanga Bistró", rubro: "Gastronomía", tipo: "Sistema de gestión", logo: "/clientes/topanga.webp", texto: "Abrieron con un sistema propio desde el primer día: punto de venta, stock, clientes y reportes, sin depender de planillas para vender y controlar.", modulos: ["Ventas", "Stock", "Clientes", "Reportes"] },
+  { id: "esplendido", nombre: "Espléndido", rubro: "Camas y muebles de dormitorio", tipo: "Sistema de gestión", logo: "/clientes/esplendido.webp", texto: "Ventas, inventario y clientes en un solo lugar, adaptado a cómo opera la tienda, con la información ordenada para decidir.", modulos: ["Ventas", "Stock", "Clientes"] },
+  { id: "sastreria-medina", nombre: "Sastrería Medina", rubro: "Alquiler de ropa formal", tipo: "Sistema a medida", logo: "/clientes/sastreria-medina.webp", texto: "Un rubro muy específico: alquiler y reserva de indumentaria. El sistema maneja reservas, disponibilidad, devoluciones y el estado de cada prenda.", modulos: ["Stock", "Reservas", "Alquileres", "Devoluciones"] },
+  { id: "halu", nombre: "Halu", rubro: "Perfumería artesanal", tipo: "Web con catálogo", logo: "/clientes/halu.webp", texto: "Catálogo visual con fichas de producto y cierre de la venta por WhatsApp, con una identidad a la altura de una marca artesanal.", modulos: ["Web", "Catálogo", "WhatsApp"] },
+  { id: "estilo-tech", nombre: "Estilo Tech", rubro: "Tecnología y electrónica", tipo: "Web con catálogo", logo: "/clientes/estilo-tech.webp", texto: "Catálogo de electrónicos ordenado por categorías, con fichas de producto y contacto directo por WhatsApp para consultas y ventas.", modulos: ["Web", "Catálogo", "WhatsApp"] },
+  { id: "the-english-house", nombre: "The English House", rubro: "Educación", tipo: "Sistema para instituto", logo: "/clientes/the-english-house.webp", texto: "Alumnos por período, cursos, períodos académicos y seguimiento de cuotas, todo en un solo sistema para el instituto.", modulos: ["Alumnos", "Cursos", "Períodos", "Cuotas"] },
+];
 
 export const servicios = [
   {

@@ -1,53 +1,32 @@
 ---
 import { sitio, navegacion, enlaceWhatsApp } from "../data/sitio";
-import IconoWhatsApp from "./IconoWhatsApp.astro";
 const anio = new Date().getFullYear();
 ---
 <footer class="pie">
-  <div class="contenedor">
+  <div class="contenedor pie-interior">
     <div class="pie-arriba">
-      <div class="pie-marca">
-        <img src="/marca/alldz-logo-blanco.png" alt="Alldz Systems" width="144" height="74" style="height: 36px; width: auto" />
-        <p class="pie-frase">Software a medida para negocios que ya no entran en una planilla.</p>
-        <p class="pie-lugar">{sitio.ubicacion}. Atendemos a todo el país, de forma remota.</p>
-      </div>
-      <nav class="pie-columna" aria-label="Páginas">
-        <span class="pie-titulo">Páginas</span>
+      <img src="/marca/alldz-logo.png" alt="Alldz Systems" width="144" height="74" style="height: 32px; width: auto" />
+      <nav class="pie-enlaces" aria-label="Páginas">
         {navegacion.map((e) => <a href={e.href}>{e.texto}</a>)}
-        <a href="/productos/erp">ERP Alldz</a>
       </nav>
-      <div class="pie-columna">
-        <span class="pie-titulo">Contacto</span>
-        <a href={enlaceWhatsApp()} target="_blank" rel="noopener" class="pie-enlace-icono">
-          <IconoWhatsApp tamano={16} />
-          {sitio.whatsapp.visible}
-        </a>
-        <a href={sitio.instagram.url} target="_blank" rel="noopener" class="pie-enlace-icono">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
-          @{sitio.instagram.usuario}
-        </a>
-      </div>
     </div>
     <div class="pie-abajo">
-      <span>© {anio} {sitio.nombre} · Paraguay</span>
-      <span>Hecho a medida, como lo que entregamos.</span>
+      <span>© {anio} {sitio.nombre} · {sitio.ubicacion}</span>
+      <span>
+        <a href={enlaceWhatsApp()} target="_blank" rel="noopener">{sitio.whatsapp.visible}</a>
+        {" · "}
+        <a href={sitio.instagram.url} target="_blank" rel="noopener">@{sitio.instagram.usuario}</a>
+      </span>
     </div>
   </div>
 </footer>
 
 <style>
-  .pie { background: var(--tinta); color: #e6e8ec; padding: 64px 0 28px; margin-top: 32px; }
-  .pie-arriba { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-  .pie-marca { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-  .pie-frase { font-family: var(--font-titular); font-size: 22px; line-height: 1.2; color: #fff; max-width: 24ch; }
-  .pie-lugar { font-size: 15px; color: #b9bec9; }
-  .pie-columna { display: flex; flex-direction: column; gap: 10px; }
-  .pie-columna a { font-size: 16px; color: #d4d8e0; }
-  .pie-columna a:hover { color: #fff; }
-  .pie-titulo { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa3b8; margin-bottom: 4px; }
-  .pie-enlace-icono { display: inline-flex; align-items: center; gap: 8px; }
-  .pie-abajo { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-size: 14px; color: #9aa3b8; }
-  @media (max-width: 760px) {
-    .pie-arriba { grid-template-columns: 1fr; gap: 28px; }
-  }
+  .pie { padding: 40px 0 36px; }
+  .pie-interior { display: flex; flex-direction: column; gap: 28px; }
+  .pie-arriba { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--linea); }
+  .pie-enlaces { display: flex; gap: 24px; flex-wrap: wrap; font-size: 16px; font-weight: 500; color: var(--gris-tinta); }
+  .pie-enlaces a:hover { color: var(--tinta); }
+  .pie-abajo { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--gris); }
+  .pie-abajo a:hover { color: var(--tinta); }
 </style>

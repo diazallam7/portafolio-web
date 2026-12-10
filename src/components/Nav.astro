@@ -9,25 +9,23 @@ const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
     </a>
     <nav class="enlaces" aria-label="Secciones del sitio">
       {navegacion.map((e) => (
-        <a href={e.href} class={`enlace${ruta.startsWith(e.href) ? " activo" : ""}`} aria-current={ruta.startsWith(e.href) ? "page" : undefined}>
+        <a href={e.href} class={`item${ruta.startsWith(e.href) ? " activo" : ""}`} aria-current={ruta.startsWith(e.href) ? "page" : undefined}>
           {e.texto}
         </a>
       ))}
     </nav>
-    <a href={enlaceWhatsApp()} class="boton boton-primario cta" target="_blank" rel="noopener">
-      Escribinos
-    </a>
+    <a href={enlaceWhatsApp()} class="enlace cta" target="_blank" rel="noopener">Escribinos</a>
     <button class="hamburguesa" id="abrir-menu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-movil">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="menu-movil" id="menu-movil" hidden>
     {navegacion.map((e) => (
-      <a href={e.href} class={`menu-enlace${ruta.startsWith(e.href) ? " activo" : ""}`}>
+      <a href={e.href} class={`menu-item${ruta.startsWith(e.href) ? " activo" : ""}`}>
         {e.texto}
       </a>
     ))}
-    <a href={enlaceWhatsApp()} class="boton boton-primario" target="_blank" rel="noopener" style="margin-top: 12px">
+    <a href={enlaceWhatsApp()} class="boton boton-primario" target="_blank" rel="noopener" style="margin-top: 16px; align-self: flex-start">
       Escribinos por WhatsApp
     </a>
   </div>
@@ -48,29 +46,29 @@ const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 </script>
 
 <style>
-  .barra { position: sticky; top: 0; z-index: 50; background: rgba(245, 245, 243, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
-  .barra-interior { display: flex; align-items: center; gap: 36px; height: 76px; }
+  .barra { position: sticky; top: 0; z-index: 50; background: rgba(245, 245, 243, 0.94); backdrop-filter: blur(10px); }
+  .barra-interior { display: flex; align-items: center; gap: 40px; height: 84px; }
   .marca { display: inline-flex; align-items: center; flex: none; }
-  .marca-logo { height: 34px; width: auto; }
-  .enlaces { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
-  .enlace { padding: 8px 12px; font-size: 16px; font-weight: 500; color: var(--gris-tinta); border-radius: 8px; }
-  .enlace:hover { color: var(--tinta); background: rgba(37, 44, 56, 0.05); }
-  .enlace.activo { color: var(--tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ambar); border-radius: 0; }
-  .cta { margin-left: auto; padding: 11px 18px; font-size: 16px; }
+  .marca-logo { height: 36px; width: auto; }
+  .enlaces { display: flex; align-items: center; gap: 28px; }
+  .item { font-size: 17px; font-weight: 500; color: var(--gris-tinta); padding: 6px 0; }
+  .item:hover { color: var(--tinta); }
+  .item.activo { color: var(--tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ambar); }
+  .cta { margin-left: auto; font-size: 17px; }
   .hamburguesa { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; padding: 10px; margin-left: auto; }
   .hamburguesa span { display: block; height: 2px; background: var(--tinta); border-radius: 2px; transition: transform 200ms ease, opacity 200ms ease; }
   .hamburguesa.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .hamburguesa.abierto span:nth-child(2) { opacity: 0; }
   .hamburguesa.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .menu-movil { display: none; }
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .enlaces, .cta { display: none; }
     .hamburguesa { display: flex; }
-    .barra-interior { height: 64px; gap: 16px; }
+    .barra-interior { height: 68px; gap: 16px; }
     .marca-logo { height: 30px; }
-    .menu-movil { display: flex; flex-direction: column; gap: 4px; padding: 8px 20px 20px; border-top: 1px solid var(--linea); background: var(--papel); }
+    .menu-movil { display: flex; flex-direction: column; padding: 8px 20px 24px; border-bottom: 1px solid var(--linea); background: var(--papel); }
     .menu-movil[hidden] { display: none; }
-    .menu-enlace { padding: 12px 8px; font-size: 19px; font-weight: 500; color: var(--tinta); border-bottom: 1px solid var(--linea-suave); }
-    .menu-enlace.activo { font-weight: 600; }
+    .menu-item { padding: 14px 0; font-size: 20px; font-weight: 500; color: var(--tinta); border-top: 1px solid var(--linea-suave); }
+    .menu-item.activo { font-weight: 600; }
   }
 </style>

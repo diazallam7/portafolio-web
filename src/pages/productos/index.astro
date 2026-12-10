@@ -4,41 +4,36 @@ import Cierre from "../../components/Cierre.astro";
 import { productos } from "../../data/sitio";
 ---
 <Base titulo="Productos · Kuota y ERP Alldz | Alldz Systems" descripcion="Kuota, para cobrar cuotas y facturar con SIFEN, y el ERP Alldz, con ventas, compras, stock y caja. Dos sistemas propios que usamos de base para ir más rápido.">
-  <section class="cabecera">
-    <div class="contenedor">
-      <span class="etiqueta">Productos propios</span>
-      <h1>Dos sistemas que construimos y usamos de base.</h1>
-      <p class="bajada" style="margin-top: 22px">Cuando tu caso encaja con uno de los dos, arrancamos desde ahí y vas más rápido. Cuando no, se construye a medida. En los dos casos el criterio es el mismo: que el sistema se adapte al negocio.</p>
-    </div>
+  <section class="contenedor cabecera-pagina">
+    <span class="etiqueta">Productos propios</span>
+    <h1 style="max-width: 1000px">Dos sistemas que construimos y usamos de base.</h1>
+    <p class="bajada">Cuando tu caso encaja con uno de los dos, arrancamos desde ahí y vas más rápido. Cuando no, se construye a medida. En los dos casos el criterio es el mismo: que el sistema se adapte al negocio.</p>
   </section>
 
   <section class="seccion">
-    <div class="contenedor rejilla rejilla-2">
+    <div class="contenedor"><div class="productos">
       {productos.map((p) => (
-        <article class="tarjeta producto aparece">
+        <article class="producto aparece">
           <span class="etiqueta">{p.nombre}</span>
-          <h2>{p.titulo}</h2>
+          <h2 style="font-size: clamp(30px, 2.8vw, 38px)">{p.titulo}</h2>
           <p class="texto">{p.corta}</p>
-          <ul>
+          <ul class="lista-fina" style="margin-top: 8px; font-size: 17px">
             {p.puntos.map((x) => <li>{x}</li>)}
           </ul>
-          <a href={p.url} class="boton boton-primario" target={p.externo ? "_blank" : undefined} rel={p.externo ? "noopener" : undefined}>
+          <a href={p.url} class="boton boton-primario" target={p.externo ? "_blank" : undefined} rel={p.externo ? "noopener" : undefined} style="margin-top: 12px">
             {p.externo ? "Ir a kuota.com.py" : "Ver el ERP por dentro"}
           </a>
         </article>
       ))}
-    </div>
+    </div></div>
   </section>
 
   <Cierre titulo="¿Querés ver una demo?" texto="Te mostramos el sistema con datos de ejemplo por videollamada y vemos si encaja con tu operación." mensaje="Hola, quiero ver una demo de los productos de Alldz." />
 </Base>
 
 <style>
-  .cabecera { padding: 80px 0 24px; }
-  .producto { display: flex; flex-direction: column; gap: 14px; padding: 32px; }
-  .producto h2 { font-size: 30px; }
-  .texto { font-size: 17px; color: var(--gris-tinta); }
-  .producto ul { margin: 6px 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  .productos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; padding-top: 40px; border-top: 1px solid var(--linea); }
+  .producto { display: flex; flex-direction: column; gap: 14px; }
   .producto .boton { align-self: flex-start; margin-top: auto; }
-  @media (max-width: 860px) { .cabecera { padding: 48px 0 16px; } .producto { padding: 24px; } }
+  @media (max-width: 860px) { .productos { grid-template-columns: 1fr; gap: 48px; } }
 </style>

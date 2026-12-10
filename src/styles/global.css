@@ -3,6 +3,7 @@
 /*
   Web pública de Alldz Systems. Kit de marca v1, registro Editorial:
   papel, tinta y un solo ámbar por sección; Fraunces en titulares, IBM Plex Sans en texto.
+  Reforma del 2026-12-10: sin tarjetas ni cajas; listas con líneas finas, más aire, tipografía grande.
   Los valores salen de alldz-marketing/recursos/marca/tokens.json.
 */
 @theme {
@@ -30,7 +31,6 @@
   --linea: #d9d9d4;
   --linea-suave: #e8e8e4;
   --ambar: #d9a441;
-  --radio: 10px;
   --radio-boton: 8px;
 }
 
@@ -41,7 +41,7 @@ body {
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--font-texto);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -49,51 +49,59 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { margin: 0; font-family: var(--font-titular); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.04; }
-h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; }
-h3 { font-size: 22px; line-height: 1.2; }
+h1 { font-size: clamp(42px, 6vw, 84px); line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; }
+h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.01em; }
 p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: rgba(217, 164, 65, 0.35); }
 
 .contenedor { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-.seccion { padding: 96px 0; }
-.seccion + .seccion { padding-top: 0; }
-.etiqueta { display: inline-block; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gris); margin-bottom: 14px; }
-.bajada { font-size: 19px; line-height: 1.5; color: var(--gris-tinta); max-width: 60ch; }
-.subrayado { box-shadow: inset 0 -0.28em 0 var(--ambar); }
+.seccion { padding: 0 0 112px; }
+.cabecera-seccion { padding-top: 40px; border-top: 1px solid var(--linea); display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
+.cabecera-pagina { padding-top: 96px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px; }
+.etiqueta { display: inline-block; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+.numero { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--ambar); }
+.bajada { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; color: var(--gris-tinta); max-width: 36em; }
+.texto { color: var(--gris-tinta); }
+.subrayado { box-shadow: inset 0 -0.22em 0 var(--ambar); }
+.enlace { font-weight: 600; box-shadow: inset 0 -2px 0 var(--ambar); white-space: nowrap; }
+.enlace:hover { color: var(--gris-tinta); }
 
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font: inherit; font-size: 17px; font-weight: 600;
-  padding: 14px 22px; border-radius: var(--radio-boton); border: 1px solid transparent;
-  cursor: pointer; white-space: nowrap; transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  font: inherit; font-size: 18px; font-weight: 600; height: 56px;
+  padding: 0 28px; border-radius: var(--radio-boton); border: 0;
+  cursor: pointer; white-space: nowrap; transition: background 140ms ease, transform 140ms ease;
 }
 .boton:active { transform: translateY(1px); }
 .boton-primario { background: var(--tinta); color: var(--blanco); }
 .boton-primario:hover { background: var(--tinta-hover); }
-.boton-secundario { background: var(--blanco); color: var(--tinta); border-color: var(--linea); }
-.boton-secundario:hover { border-color: var(--tinta); }
 .boton-claro { background: var(--blanco); color: var(--tinta); }
 .boton-claro:hover { background: var(--papel); }
 
-.tarjeta { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 28px; }
-.rejilla { display: grid; gap: 20px; }
-.rejilla-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.rejilla-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.acciones { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+/* Filas con línea fina: la forma básica de listar en toda la web. */
+.filas { display: flex; flex-direction: column; }
+.fila { display: grid; gap: 24px; padding: 26px 0; border-top: 1px solid var(--linea-suave); align-items: baseline; }
+.filas .fila:last-child { border-bottom: 1px solid var(--linea-suave); }
+.lista-fina li { padding: 10px 0; border-top: 1px solid var(--linea-suave); }
+.lista-fina li:last-child { border-bottom: 1px solid var(--linea-suave); }
+
+.logo-cliente { width: 100%; aspect-ratio: 2.75 / 1; object-fit: cover; border-radius: 8px; background: var(--linea-suave); }
 
 .aparece { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
 .aparece.visible { opacity: 1; transform: none; }
 
-@media (max-width: 900px) {
-  .rejilla-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 680px) {
+  body { font-size: 17px; }
   .contenedor { padding: 0 20px; }
-  .seccion { padding: 64px 0; }
-  .rejilla-2, .rejilla-3 { grid-template-columns: 1fr; }
-  .tarjeta { padding: 22px; }
-  .bajada { font-size: 17px; }
+  .seccion { padding-bottom: 72px; }
+  .cabecera-pagina { padding-top: 56px; padding-bottom: 48px; }
+  .cabecera-seccion { margin-bottom: 32px; }
+  .boton { height: 52px; padding: 0 22px; font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

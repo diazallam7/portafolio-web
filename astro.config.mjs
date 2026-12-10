@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // Rutas viejas: los proyectos de clientes ya no se publican y el ERP vive bajo /productos.
   redirects: {
-    "/proyectos": "/servicios",
+    "/proyectos": "/clientes",
     "/erp": "/productos/erp",
   },
   vite: {

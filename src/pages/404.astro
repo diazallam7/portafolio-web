@@ -2,20 +2,15 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base titulo="Página no encontrada · Alldz Systems">
-  <section class="cabecera">
-    <div class="contenedor">
-      <span class="etiqueta">Error 404</span>
-      <h1>Esa página no existe.</h1>
-      <p class="bajada" style="margin-top: 22px">Puede que el enlace sea viejo. Lo que buscás seguramente está en una de estas.</p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
-        <a href="/" class="boton boton-primario">Ir al inicio</a>
-        <a href="/servicios" class="boton boton-secundario">Servicios</a>
-        <a href="/contacto" class="boton boton-secundario">Contacto</a>
-      </div>
+  <section class="contenedor cabecera-pagina" style="padding-bottom: 140px">
+    <span class="etiqueta">Error 404</span>
+    <h1>Esa página no existe.</h1>
+    <p class="bajada">Puede que el enlace sea viejo. Lo que buscás seguramente está en una de estas.</p>
+    <div class="acciones" style="margin-top: 12px">
+      <a href="/" class="boton boton-primario">Ir al inicio</a>
+      <a href="/servicios" class="enlace">Servicios</a>
+      <a href="/clientes" class="enlace">Clientes</a>
+      <a href="/contacto" class="enlace">Contacto</a>
     </div>
   </section>
 </Base>
-
-<style>
-  .cabecera { padding: 96px 0 120px; }
-</style>

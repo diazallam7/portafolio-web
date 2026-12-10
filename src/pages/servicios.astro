@@ -4,29 +4,24 @@ import Cierre from "../components/Cierre.astro";
 import { servicios } from "../data/sitio";
 ---
 <Base titulo="Servicios · Sistemas a medida, cobros, SIFEN, webs y automatizaciones | Alldz Systems" descripcion="Sistemas de gestión a medida, cobro de cuotas, facturación electrónica SIFEN, webs con catálogo, automatizaciones e IA aplicada, para negocios en Paraguay.">
-  <section class="cabecera">
-    <div class="contenedor">
-      <span class="etiqueta">Servicios</span>
-      <h1>Seis cosas que hacemos bien. Todas empiezan por entender tu negocio.</h1>
-      <p class="bajada" style="margin-top: 22px">No hay un paquete cerrado: se arma con las piezas que tu operación necesita, en el orden que más te alivia.</p>
-      <nav class="indice" aria-label="Servicios">
-        {servicios.map((s) => <a href={`#${s.id}`}>{s.nombre}</a>)}
-      </nav>
-    </div>
+  <section class="contenedor cabecera-pagina">
+    <span class="etiqueta">Servicios</span>
+    <h1 style="max-width: 1000px">Seis cosas que hacemos bien. Todas empiezan por entender tu negocio.</h1>
+    <p class="bajada">No hay un paquete cerrado: se arma con las piezas que tu operación necesita, en el orden que más te alivia.</p>
   </section>
 
   <section class="seccion">
-    <div class="contenedor lista">
+    <div class="contenedor filas">
       {servicios.map((s, i) => (
-        <article id={s.id} class="servicio aparece">
+        <article id={s.id} class="fila servicio aparece">
+          <span class="numero">{String(i + 1).padStart(2, "0")}</span>
           <div class="servicio-texto">
-            <span class="num servicio-numero">{String(i + 1).padStart(2, "0")}</span>
-            <h2>{s.nombre}</h2>
-            <p class="servicio-larga">{s.larga}</p>
+            <h2 style="font-size: clamp(30px, 2.8vw, 38px)">{s.nombre}</h2>
+            <p class="texto">{s.larga}</p>
           </div>
-          <div class="tarjeta servicio-incluye">
+          <div class="servicio-incluye">
             <span class="etiqueta">Qué incluye</span>
-            <ul>
+            <ul class="lista-fina">
               {s.incluye.map((x) => <li>{x}</li>)}
             </ul>
           </div>
@@ -39,15 +34,12 @@ import { servicios } from "../data/sitio";
 </Base>
 
 <style>
-  .cabecera { padding: 80px 0 24px; }
-  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-  .indice a { padding: 8px 14px; border: 1px solid var(--linea); border-radius: 999px; background: var(--blanco); font-size: 15px; font-weight: 500; }
-  .indice a:hover { border-color: var(--tinta); }
-  .lista { display: flex; flex-direction: column; gap: 56px; padding-top: 40px; }
-  .servicio { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; scroll-margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--linea); }
-  .servicio-numero { font-size: 14px; color: var(--ambar); font-weight: 600; display: block; margin-bottom: 10px; }
-  .servicio-larga { margin-top: 16px; font-size: 18px; color: var(--gris-tinta); max-width: 58ch; }
-  .servicio-incluye ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
-  .num { font-family: var(--font-mono); }
-  @media (max-width: 860px) { .servicio { grid-template-columns: 1fr; gap: 20px; } .cabecera { padding: 48px 0 16px; } }
+  .servicio { grid-template-columns: 80px minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; padding: 48px 0; border-top-color: var(--linea); align-items: start; scroll-margin-top: 100px; }
+  .filas .servicio:last-child { border-bottom-color: var(--linea); }
+  .servicio-texto { display: flex; flex-direction: column; gap: 14px; max-width: 580px; }
+  .servicio-incluye { display: flex; flex-direction: column; gap: 10px; font-size: 17px; }
+  @media (max-width: 900px) {
+    .servicio { grid-template-columns: 56px minmax(0, 1fr); gap: 20px; padding: 36px 0; }
+    .servicio-incluye { grid-column: 2; }
+  }
 </style>

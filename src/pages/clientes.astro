@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Cierre from "../components/Cierre.astro";
+import { clientes } from "../data/sitio";
+---
+<Base titulo="Clientes · Negocios que ya pasaron por Alldz | Alldz Systems" descripcion="Seis negocios de rubros distintos y qué se hizo con cada uno: sistemas de gestión, sistemas a medida y webs con catálogo. Sin casos inventados.">
+  <section class="contenedor cabecera-pagina">
+    <span class="etiqueta">Clientes</span>
+    <h1 style="max-width: 1000px">Negocios que ya pasaron por Alldz, y qué hicimos con cada uno.</h1>
+    <p class="bajada">Seis rubros distintos, el mismo criterio: entender cómo trabaja el negocio y construir el sistema alrededor de eso. Sin casos inventados ni promesas que no podamos mostrar.</p>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor filas">
+      {clientes.map((c) => (
+        <article id={c.id} class="fila cliente aparece">
+          <img src={c.logo} alt={c.nombre} class="logo-cliente" loading="lazy" width="1100" height="400" />
+          <div class="cliente-texto">
+            <span class="etiqueta">{c.rubro} · {c.tipo}</span>
+            <h2 style="font-size: clamp(30px, 2.8vw, 38px)">{c.nombre}</h2>
+            <p class="texto" style="max-width: 640px">{c.texto}</p>
+            <span class="modulos"><span class="punto" aria-hidden="true">●</span> {c.modulos.join(" · ")}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Cierre titulo="¿Tu negocio es el siguiente?" texto="Contame cómo trabajás hoy y te digo por dónde empezar. Veinte minutos, sin compromiso." mensaje="Hola, vi los clientes de Alldz y quiero contarte sobre mi negocio." />
+</Base>
+
+<style>
+  .cliente { grid-template-columns: 400px minmax(0, 1fr); gap: 56px; padding: 48px 0; border-top-color: var(--linea); align-items: start; scroll-margin-top: 100px; }
+  .filas .cliente:last-child { border-bottom-color: var(--linea); }
+  .cliente-texto { display: flex; flex-direction: column; gap: 10px; }
+  .modulos { margin-top: 6px; font-size: 16px; }
+  .punto { color: var(--ambar); font-size: 12px; vertical-align: 2px; }
+  @media (max-width: 900px) { .cliente { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; } .cliente .logo-cliente { max-width: 400px; } }
+</style>

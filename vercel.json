@@ -1,6 +1,6 @@
 {
   "redirects": [
-    { "source": "/proyectos", "destination": "/servicios", "permanent": true },
+    { "source": "/proyectos", "destination": "/clientes", "permanent": true },
     { "source": "/erp", "destination": "/productos/erp", "permanent": true }
   ]
 }

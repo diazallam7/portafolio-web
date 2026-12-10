@@ -3,7 +3,7 @@
 La web pública, https://alldz-systems.site, rehecha el 2026-12-10 con el kit de marca v1 (registro Editorial). Astro 6 y Tailwind 4, sin frameworks de interfaz; se publica en Vercel con cada push a `master`.
 
 ## Páginas
-`/` inicio · `/servicios` · `/como-trabajamos` · `/productos` y `/productos/erp` · `/contacto` · `404`. Las rutas viejas `/proyectos` y `/erp` redirigen (en `astro.config.mjs` y `vercel.json`).
+`/` inicio · `/servicios` · `/como-trabajamos` · `/clientes` · `/productos` y `/productos/erp` · `/contacto` · `404`. Las rutas viejas `/proyectos` y `/erp` redirigen (en `astro.config.mjs` y `vercel.json`).
 
 ## Dónde se cambia cada cosa
 - Textos, servicios, proceso, productos, número de WhatsApp e Instagram: `src/data/sitio.ts`.
@@ -12,8 +12,8 @@ La web pública, https://alldz-systems.site, rehecha el 2026-12-10 con el kit de
 - Logo: `public/marca/`.
 
 ## Reglas
-- Clientes: desde el 2026-12-10 se pueden mostrar el logo y qué se hizo con cada uno (sección pendiente; el fundador define cuáles y con qué permiso). Nunca testimonios ni grabaciones inventadas, ni capturas con datos reales.
-- Pendiente: reforma con menos ruido visual (menos tarjetas y bordes, más aire) y la sección de clientes.
+- Clientes: los seis de `src/data/sitio.ts` se muestran con su logo (en `public/clientes/`), el rubro y qué se hizo, con permiso del fundador. Nunca testimonios ni grabaciones inventadas, ni capturas con datos reales.
+- Sin tarjetas ni cajas: listas con líneas finas, aire y tipografía grande (reforma del 2026-12-10).
 - El número visible es el de WhatsApp Business (0995). Kuota y el ERP se muestran solo con datos ficticios.
 - Voseo, sin promesas de plazos ni cifras que no se puedan demostrar.
 

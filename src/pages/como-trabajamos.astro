@@ -10,54 +10,56 @@ const preguntas = [
   { p: "¿Qué pasa después de la entrega?", r: "El sistema queda con respaldo, documentación y soporte. Nadie queda dependiendo de nadie: si mañana querés seguir con otra persona, puede." },
   { p: "¿Trabajan fuera de Alto Paraná?", r: "Sí. Casi todo es remoto: la charla, las entregas y el soporte. Si hace falta estar en el local, se coordina." },
 ];
+
+const queda = [
+  { t: "Un sistema tuyo", x: "Código, base de datos y dominio a tu nombre. Sin alquilar lo que pagaste." },
+  { t: "Documentación", x: "Cómo se usa, cómo se respalda y cómo se cambia. Escrita para personas, no para programadores." },
+  { t: "Soporte y respaldo", x: "Copias automáticas, monitoreo y alguien a quien escribirle cuando algo no cierra." },
+];
 ---
 <Base titulo="Cómo trabajamos · Primero una pantalla real, después el resto | Alldz Systems" descripcion="Así se hace un sistema con Alldz: una charla de veinte minutos, un documento de una página, la primera pantalla funcionando y entregas por partes. Preguntas frecuentes.">
-  <section class="cabecera">
-    <div class="contenedor">
-      <span class="etiqueta">Cómo trabajamos</span>
-      <h1>Primero una pantalla real. Después, el resto.</h1>
-      <p class="bajada" style="margin-top: 22px">Un sistema a medida no se compra de un PDF. Se ve funcionar, se critica y se ajusta. Este es el camino que seguimos con cada negocio.</p>
-    </div>
+  <section class="contenedor cabecera-pagina">
+    <span class="etiqueta">Cómo trabajamos</span>
+    <h1 style="max-width: 1000px">Primero una pantalla real. Después, el resto.</h1>
+    <p class="bajada">Un sistema a medida no se compra de un PDF. Se ve funcionar, se critica y se ajusta. Este es el camino que seguimos con cada negocio.</p>
   </section>
 
   <section class="seccion">
-    <div class="contenedor">
-      <ol class="pasos">
-        {proceso.map((p) => (
-          <li class="paso aparece">
-            <div class="paso-cabecera">
-              <span class="paso-numero num">{p.numero}</span>
-              <h2>{p.titulo}</h2>
-            </div>
+    <ol class="contenedor filas pasos">
+      {proceso.map((p) => (
+        <li class="fila paso aparece">
+          <span class="numero">{p.numero}</span>
+          <h2 style="font-size: clamp(30px, 2.8vw, 38px)">{p.titulo}</h2>
+          <div class="paso-texto">
             <p class="paso-corta">{p.corta}</p>
-            <p class="paso-larga">{p.larga}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+            <p class="texto">{p.larga}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="seccion">
     <div class="contenedor">
-      <div class="aparece">
+      <div class="cabecera-seccion aparece">
         <span class="etiqueta">Lo que recibís</span>
         <h2>Lo que queda cuando terminamos.</h2>
       </div>
-      <div class="rejilla rejilla-3" style="margin-top: 36px">
-        <div class="tarjeta aparece"><h3>Un sistema tuyo</h3><p class="texto">Código, base de datos y dominio a tu nombre. Sin alquilar lo que pagaste.</p></div>
-        <div class="tarjeta aparece"><h3>Documentación</h3><p class="texto">Cómo se usa, cómo se respalda y cómo se cambia. Escrita para personas, no para programadores.</p></div>
-        <div class="tarjeta aparece"><h3>Soporte y respaldo</h3><p class="texto">Copias automáticas, monitoreo y alguien a quien escribirle cuando algo no cierra.</p></div>
+      <div class="queda">
+        {queda.map((q) => (
+          <div class="queda-item aparece"><h3>{q.t}</h3><p class="texto" style="font-size: 17px">{q.x}</p></div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="seccion">
     <div class="contenedor">
-      <div class="aparece">
+      <div class="cabecera-seccion aparece">
         <span class="etiqueta">Preguntas frecuentes</span>
         <h2>Lo que todos preguntan antes de empezar.</h2>
       </div>
-      <div class="preguntas" style="margin-top: 36px">
+      <div class="preguntas">
         {preguntas.map((x) => (
           <details class="pregunta aparece">
             <summary>{x.p}</summary>
@@ -72,25 +74,25 @@ const preguntas = [
 </Base>
 
 <style>
-  .cabecera { padding: 80px 0 24px; }
-  .pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-  .paso { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 40px; align-items: start; }
-  .paso-cabecera { display: flex; flex-direction: column; gap: 8px; }
-  .paso-numero { font-size: 14px; color: var(--ambar); font-weight: 600; }
-  .paso-corta { font-size: 19px; font-weight: 500; grid-column: 2; }
-  .paso-larga { font-size: 17px; color: var(--gris-tinta); grid-column: 2; }
-  .texto { margin-top: 10px; font-size: 16px; color: var(--gris-tinta); }
-  .num { font-family: var(--font-mono); }
-  .preguntas { display: flex; flex-direction: column; border-top: 1px solid var(--linea); }
-  .pregunta { border-bottom: 1px solid var(--linea); padding: 6px 0; }
-  .pregunta summary { cursor: pointer; padding: 16px 0; font-size: 19px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .pasos { list-style: none; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  .paso { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; padding: 44px 0; border-top-color: var(--linea); align-items: start; }
+  .filas .paso:last-child { border-bottom-color: var(--linea); }
+  .paso-texto { display: flex; flex-direction: column; gap: 12px; }
+  .paso-corta { font-size: 20px; font-weight: 500; }
+  .queda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .queda-item { display: flex; flex-direction: column; gap: 12px; }
+  .preguntas { display: flex; flex-direction: column; }
+  .pregunta { border-top: 1px solid var(--linea-suave); }
+  .pregunta:last-child { border-bottom: 1px solid var(--linea-suave); }
+  .pregunta summary { cursor: pointer; padding: 20px 0; font-size: 20px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   .pregunta summary::-webkit-details-marker { display: none; }
   .pregunta summary::after { content: "+"; font-family: var(--font-mono); color: var(--gris); }
   .pregunta[open] summary::after { content: "–"; }
-  .pregunta p { padding: 0 0 18px; font-size: 17px; color: var(--gris-tinta); max-width: 70ch; }
-  @media (max-width: 860px) {
-    .cabecera { padding: 48px 0 16px; }
-    .paso { grid-template-columns: 1fr; padding: 24px; }
-    .paso-corta, .paso-larga { grid-column: auto; }
+  .pregunta p { padding: 0 0 22px; color: var(--gris-tinta); max-width: 70ch; }
+  @media (max-width: 900px) {
+    .paso { grid-template-columns: 56px minmax(0, 1fr); gap: 16px 20px; padding: 32px 0; }
+    .paso-texto { grid-column: 2; }
+    .queda { grid-template-columns: 1fr; gap: 28px; }
   }
+  @media (max-width: 680px) { .pasos { padding-left: 20px; padding-right: 20px; } }
 </style>

@@ -10,10 +10,9 @@ const {
 ---
 <section class="cierre">
   <div class="contenedor cierre-interior aparece">
-    <div>
-      <span class="etiqueta etiqueta-clara">Siguiente paso</span>
+    <div class="cierre-texto">
       <h2 class="cierre-titulo">{titulo}</h2>
-      <p class="cierre-texto">{texto}</p>
+      <p class="cierre-bajada">{texto}</p>
     </div>
     <a href={enlaceWhatsApp(mensaje)} class="boton boton-claro cierre-boton" target="_blank" rel="noopener">
       <IconoWhatsApp tamano={20} />
@@ -23,11 +22,11 @@ const {
 </section>
 
 <style>
-  .cierre { background: var(--tinta); color: #fff; padding: 88px 0; }
-  .cierre-interior { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
-  .etiqueta-clara { color: #b9bec9; }
-  .cierre-titulo { color: #fff; max-width: 18ch; }
-  .cierre-texto { margin-top: 14px; font-size: 18px; color: #d4d8e0; max-width: 56ch; }
-  .cierre-boton { padding: 16px 26px; font-size: 18px; flex: none; }
-  @media (max-width: 680px) { .cierre { padding: 64px 0; } }
+  .cierre { background: var(--tinta); color: #fff; padding: 104px 0; }
+  .cierre-interior { display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+  .cierre-texto { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .cierre-titulo { color: #fff; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
+  .cierre-bajada { font-size: 20px; color: #d4d8e0; }
+  .cierre-boton { height: 60px; padding: 0 30px; font-size: 19px; flex: none; }
+  @media (max-width: 680px) { .cierre { padding: 64px 0; } .cierre-bajada { font-size: 18px; } }
 </style>
