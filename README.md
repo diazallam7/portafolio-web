@@ -12,7 +12,7 @@ La web pública, https://alldz-systems.site, rehecha el 2026-12-10 con el kit de
 - Logo: `public/marca/`.
 
 ## Reglas
-- Clientes: los seis de `src/data/sitio.ts` se muestran con su logo (en `public/clientes/`), el rubro y qué se hizo, con permiso del fundador. Nunca testimonios ni grabaciones inventadas, ni capturas con datos reales.
+- Clientes: los siete de `src/data/sitio.ts` se muestran con su logo (en `public/clientes/`), el rubro y qué se hizo, con permiso del fundador. Nunca testimonios ni grabaciones inventadas, ni capturas con datos reales.
 - Sin tarjetas ni cajas: listas con líneas finas, aire y tipografía grande (reforma del 2026-12-10).
 - El número visible es el de WhatsApp Business (0995). Kuota y el ERP se muestran solo con datos ficticios.
 - Voseo, sin promesas de plazos ni cifras que no se puedan demostrar.

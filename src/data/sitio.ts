@@ -32,6 +32,7 @@ export const clientes = [
   { id: "halu", nombre: "Halu", rubro: "Perfumería artesanal", tipo: "Web con catálogo", logo: "/clientes/halu.webp", texto: "Catálogo visual con fichas de producto y cierre de la venta por WhatsApp, con una identidad a la altura de una marca artesanal.", modulos: ["Web", "Catálogo", "WhatsApp"] },
   { id: "estilo-tech", nombre: "Estilo Tech", rubro: "Tecnología y electrónica", tipo: "Web con catálogo", logo: "/clientes/estilo-tech.webp", texto: "Catálogo de electrónicos ordenado por categorías, con fichas de producto y contacto directo por WhatsApp para consultas y ventas.", modulos: ["Web", "Catálogo", "WhatsApp"] },
   { id: "the-english-house", nombre: "The English House", rubro: "Educación", tipo: "Sistema para instituto", logo: "/clientes/the-english-house.webp", texto: "Alumnos por período, cursos, períodos académicos y seguimiento de cuotas, todo en un solo sistema para el instituto.", modulos: ["Alumnos", "Cursos", "Períodos", "Cuotas"] },
+  { id: "english-now", nombre: "English Now", rubro: "Educación", tipo: "Sistema para instituto", logo: "/clientes/english-now.webp", texto: "Alumnos, períodos y cuotas en una sola grilla; caja con IVA y cierres de mes; certificados y boletines en PDF; reportes para exportar y permisos por rol.", modulos: ["Alumnos", "Cuotas", "Caja", "Certificados", "Reportes"] },
 ];
 
 export const servicios = [
