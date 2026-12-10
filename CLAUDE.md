@@ -20,6 +20,7 @@ Siempre pnpm, nunca npm. No hay pruebas ni lint configurados.
 
 ## Reglas de contenido
 - Kit de marca: `alldz-marketing/contexto/kit-de-marca.md`. Papel, tinta y un solo ámbar por sección; Fraunces en titulares, IBM Plex Sans en texto.
-- Nunca nombres, logos, capturas ni casos de clientes. Se nombran rubros.
+- Clientes: desde el 2026-12-10 se pueden mostrar el logo y qué se hizo con cada uno, solo los que el fundador confirme y con permiso. Nunca testimonios ni grabaciones inventadas, ni capturas con datos reales. Los logos viejos están en el historial del repo (commit `75b4f45`).
+- Reforma pendiente pedida por el fundador: menos ruido visual (menos tarjetas y bordes, más aire, tipografía más grande) y la sección de clientes. Maqueta antes de construir.
 - Número visible: WhatsApp Business +595 995 616 312. Instagram `@alldzsystems`.
 - Voseo paraguayo, profesional y directo. Sin promesas de plazos ni cifras que no se puedan demostrar. Sin emojis, sin fotos de stock, sin robots.
