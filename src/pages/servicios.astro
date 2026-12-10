@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Cierre from "../components/Cierre.astro";
+import { servicios } from "../data/sitio";
+---
+<Base titulo="Servicios · Sistemas a medida, cobros, SIFEN, webs y automatizaciones | Alldz Systems" descripcion="Sistemas de gestión a medida, cobro de cuotas, facturación electrónica SIFEN, webs con catálogo, automatizaciones e IA aplicada, para negocios en Paraguay.">
+  <section class="cabecera">
+    <div class="contenedor">
+      <span class="etiqueta">Servicios</span>
+      <h1>Seis cosas que hacemos bien. Todas empiezan por entender tu negocio.</h1>
+      <p class="bajada" style="margin-top: 22px">No hay un paquete cerrado: se arma con las piezas que tu operación necesita, en el orden que más te alivia.</p>
+      <nav class="indice" aria-label="Servicios">
+        {servicios.map((s) => <a href={`#${s.id}`}>{s.nombre}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor lista">
+      {servicios.map((s, i) => (
+        <article id={s.id} class="servicio aparece">
+          <div class="servicio-texto">
+            <span class="num servicio-numero">{String(i + 1).padStart(2, "0")}</span>
+            <h2>{s.nombre}</h2>
+            <p class="servicio-larga">{s.larga}</p>
+          </div>
+          <div class="tarjeta servicio-incluye">
+            <span class="etiqueta">Qué incluye</span>
+            <ul>
+              {s.incluye.map((x) => <li>{x}</li>)}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Cierre titulo="¿No sabés cuál te corresponde?" texto="Contame cómo trabaja tu negocio y te digo por dónde empezar. La charla y el documento de una página no tienen costo." mensaje="Hola, quiero saber qué servicio le conviene a mi negocio." />
+</Base>
+
+<style>
+  .cabecera { padding: 80px 0 24px; }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .indice a { padding: 8px 14px; border: 1px solid var(--linea); border-radius: 999px; background: var(--blanco); font-size: 15px; font-weight: 500; }
+  .indice a:hover { border-color: var(--tinta); }
+  .lista { display: flex; flex-direction: column; gap: 56px; padding-top: 40px; }
+  .servicio { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start; scroll-margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--linea); }
+  .servicio-numero { font-size: 14px; color: var(--ambar); font-weight: 600; display: block; margin-bottom: 10px; }
+  .servicio-larga { margin-top: 16px; font-size: 18px; color: var(--gris-tinta); max-width: 58ch; }
+  .servicio-incluye ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  .num { font-family: var(--font-mono); }
+  @media (max-width: 860px) { .servicio { grid-template-columns: 1fr; gap: 20px; } .cabecera { padding: 48px 0 16px; } }
+</style>

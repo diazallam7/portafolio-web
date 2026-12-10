@@ -1,23 +1,132 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Clientes from '../components/Clientes.astro';
-import Capacidades from '../components/Capacidades.astro';
-import Proyectos from '../components/Proyectos.astro';
-import ERP from '../components/ERP.astro';
-import Proceso from '../components/Proceso.astro';
-import CTA from '../components/CTA.astro';
-import Footer from '../components/Footer.astro';
+import Base from "../layouts/Base.astro";
+import Cierre from "../components/Cierre.astro";
+import IconoWhatsApp from "../components/IconoWhatsApp.astro";
+import { enlaceWhatsApp, proceso, productos, rubros, servicios } from "../data/sitio";
 ---
-<Layout>
-  <Nav />
-  <Hero />
-  <Clientes />
-  <Capacidades />
-  <Proyectos />
-  <ERP />
-  <Proceso />
-  <CTA />
-  <Footer />
-</Layout>
+<Base>
+  <section class="portada">
+    <div class="contenedor portada-interior">
+      <div class="portada-texto">
+        <span class="etiqueta">Software a medida · Paraguay</span>
+        <h1>Tu negocio tiene un proceso. Nosotros lo convertimos en <span class="subrayado">sistema</span>.</h1>
+        <p class="bajada" style="margin-top: 22px">Ventas, stock, cobros, facturación electrónica y lo que tu operación necesite. Hecho desde cero, por partes, viendo cada parte funcionar antes de seguir.</p>
+        <div class="portada-acciones">
+          <a href={enlaceWhatsApp()} class="boton boton-primario" target="_blank" rel="noopener">
+            <IconoWhatsApp tamano={18} />
+            Contame qué necesitás
+          </a>
+          <a href="/como-trabajamos" class="boton boton-secundario">Cómo trabajamos</a>
+        </div>
+        <p class="portada-nota">Sistemas y webs entregados para negocios de {rubros.slice(0, -1).join(", ")} y {rubros[rubros.length - 1]}.</p>
+      </div>
+      <div class="portada-lamina" aria-hidden="true">
+        <div class="lamina">
+          <div class="lamina-cabecera"><span>Ventas del día</span><span class="num">mié 10 dic</span></div>
+          <div class="lamina-cifra num">₲ 2.840.000</div>
+          <div class="lamina-sub">38 ventas · 3 pendientes de cobro</div>
+          <div class="lamina-filas">
+            <div class="lamina-fila"><span>Stock bajo</span><span class="num" style="color: var(--ambar); font-weight: 600">4 productos</span></div>
+            <div class="lamina-fila"><span>Cuotas que vencen hoy</span><span class="num">6</span></div>
+            <div class="lamina-fila"><span>Facturas SIFEN emitidas</span><span class="num">31 · todas aprobadas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="etiqueta">Qué hacemos</span>
+        <h2>Lo que hoy se lleva en planillas, papeles y WhatsApp, pasa a un sistema propio.</h2>
+      </div>
+      <div class="rejilla rejilla-3" style="margin-top: 40px">
+        {servicios.map((s) => (
+          <a href={`/servicios#${s.id}`} class="tarjeta servicio aparece">
+            <h3>{s.nombre}</h3>
+            <p class="servicio-texto">{s.corta}</p>
+            <span class="servicio-mas">Ver más</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="etiqueta">Cómo trabajamos</span>
+        <h2>Primero una pantalla real. Después, el resto.</h2>
+        <p class="bajada" style="margin-top: 14px">Nadie te va a pedir que firmes un contrato de veinte páginas antes de ver algo andando.</p>
+      </div>
+      <ol class="pasos" style="margin-top: 40px">
+        {proceso.map((p) => (
+          <li class="paso aparece">
+            <span class="paso-numero num">{p.numero}</span>
+            <h3>{p.titulo}</h3>
+            <p class="paso-texto">{p.corta}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/como-trabajamos" class="boton boton-secundario" style="margin-top: 32px">Ver el proceso completo</a>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="etiqueta">Productos propios</span>
+        <h2>Dos sistemas que construimos y usamos de base.</h2>
+        <p class="bajada" style="margin-top: 14px">Cuando tu caso encaja, arrancamos de acá y vas más rápido. Cuando no, se construye a medida.</p>
+      </div>
+      <div class="rejilla rejilla-2" style="margin-top: 40px">
+        {productos.map((p) => (
+          <div class="tarjeta producto aparece">
+            <span class="etiqueta">{p.nombre}</span>
+            <h3>{p.titulo}</h3>
+            <p class="servicio-texto">{p.corta}</p>
+            <a href={p.url} class="boton boton-secundario" target={p.externo ? "_blank" : undefined} rel={p.externo ? "noopener" : undefined} style="margin-top: 20px">
+              {p.externo ? "Ver Kuota" : "Ver el ERP"}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  .portada { padding: 88px 0 72px; }
+  .portada-interior { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+  .portada-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .portada-nota { margin-top: 28px; font-size: 15px; color: var(--gris); max-width: 52ch; }
+  .lamina { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 60px rgba(37, 44, 56, 0.08); }
+  .lamina-cabecera { display: flex; justify-content: space-between; font-size: 14px; color: var(--gris); }
+  .lamina-cifra { font-family: var(--font-titular); font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-top: 4px; }
+  .lamina-sub { font-size: 15px; color: var(--gris-tinta); }
+  .lamina-filas { display: flex; flex-direction: column; margin-top: 10px; border-top: 1px solid var(--linea-suave); }
+  .lamina-fila { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea-suave); font-size: 15px; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .servicio { display: flex; flex-direction: column; gap: 10px; color: inherit; transition: border-color 140ms ease, transform 140ms ease; }
+  .servicio:hover { border-color: var(--tinta); transform: translateY(-2px); }
+  .servicio-texto { font-size: 16px; color: var(--gris-tinta); }
+  .servicio-mas { margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; color: var(--tinta); box-shadow: inset 0 -2px 0 var(--ambar); align-self: flex-start; }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .paso { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .paso-numero { font-size: 14px; color: var(--ambar); font-weight: 600; }
+  .paso-texto { font-size: 16px; color: var(--gris-tinta); }
+  .producto { display: flex; flex-direction: column; gap: 10px; }
+  .producto .boton { align-self: flex-start; }
+  @media (max-width: 960px) {
+    .portada-interior { grid-template-columns: 1fr; gap: 36px; }
+    .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .portada { padding: 48px 0 48px; }
+    .pasos { grid-template-columns: 1fr; }
+    .lamina-cifra { font-size: 36px; }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import IconoWhatsApp from "../components/IconoWhatsApp.astro";
+import { enlaceWhatsApp, sitio } from "../data/sitio";
+---
+<Base titulo="Contacto · Alldz Systems" descripcion="Escribinos por WhatsApp o Instagram. Hernandarias, Alto Paraná; atendemos a todo Paraguay de forma remota.">
+  <section class="cabecera">
+    <div class="contenedor contacto">
+      <div>
+        <span class="etiqueta">Contacto</span>
+        <h1>Contame qué necesita tu negocio.</h1>
+        <p class="bajada" style="margin-top: 22px">Veinte minutos por WhatsApp o videollamada. De esa charla sale un documento de una página con lo que propongo, sin costo y sin compromiso.</p>
+        <div class="acciones">
+          <a href={enlaceWhatsApp()} class="boton boton-primario" target="_blank" rel="noopener">
+            <IconoWhatsApp tamano={18} />
+            Escribinos por WhatsApp
+          </a>
+          <a href={sitio.instagram.url} class="boton boton-secundario" target="_blank" rel="noopener">Instagram @{sitio.instagram.usuario}</a>
+        </div>
+        <p class="nota">Respondemos en horario de oficina, de lunes a viernes. Si escribís fuera de ese horario, te contestamos al día siguiente.</p>
+      </div>
+      <div class="tarjeta datos">
+        <dl>
+          <dt>WhatsApp</dt>
+          <dd><a href={enlaceWhatsApp()} target="_blank" rel="noopener">{sitio.whatsapp.visible}</a></dd>
+          <dt>Instagram</dt>
+          <dd><a href={sitio.instagram.url} target="_blank" rel="noopener">@{sitio.instagram.usuario}</a></dd>
+          <dt>Dónde</dt>
+          <dd>{sitio.ubicacion}. Atendemos a todo el país de forma remota.</dd>
+          <dt>Para ir más rápido</dt>
+          <dd>Contanos a qué se dedica tu negocio, cuántas personas lo usan y qué te gustaría dejar de hacer a mano.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabecera { padding: 80px 0 96px; }
+  .contacto { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .nota { margin-top: 24px; font-size: 15px; color: var(--gris); max-width: 52ch; }
+  .datos dl { margin: 0; display: grid; gap: 6px 0; }
+  .datos dt { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gris); margin-top: 14px; }
+  .datos dt:first-child { margin-top: 0; }
+  .datos dd { margin: 0; font-size: 17px; }
+  .datos dd a { font-weight: 600; box-shadow: inset 0 -2px 0 var(--ambar); }
+  @media (max-width: 860px) { .cabecera { padding: 48px 0 64px; } .contacto { grid-template-columns: 1fr; gap: 28px; } }
+</style>

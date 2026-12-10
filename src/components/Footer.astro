@@ -1,147 +1,53 @@
 ---
+import { sitio, navegacion, enlaceWhatsApp } from "../data/sitio";
+import IconoWhatsApp from "./IconoWhatsApp.astro";
+const anio = new Date().getFullYear();
 ---
-<footer>
-  <div class="container">
-    <div class="footer-top">
-
-      <!-- Marca -->
-      <div class="footer-col footer-brand-col">
-        <span class="footer-brand">Alldz Systems</span>
-        <p class="footer-tagline">Sistemas a medida para cualquier negocio.</p>
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-arriba">
+      <div class="pie-marca">
+        <img src="/marca/alldz-logo-blanco.png" alt="Alldz Systems" width="144" height="74" style="height: 36px; width: auto" />
+        <p class="pie-frase">Software a medida para negocios que ya no entran en una planilla.</p>
+        <p class="pie-lugar">{sitio.ubicacion}. Atendemos a todo el país, de forma remota.</p>
       </div>
-
-      <!-- Nav -->
-      <div class="footer-col">
-        <span class="footer-col-label">Páginas</span>
-        <nav class="footer-nav">
-          <a href="/proyectos">Proyectos</a>
-          <a href="/erp">ERP</a>
-          <a href="/#proceso">Proceso</a>
-          <a href="/#contacto">Contacto</a>
-        </nav>
+      <nav class="pie-columna" aria-label="Páginas">
+        <span class="pie-titulo">Páginas</span>
+        {navegacion.map((e) => <a href={e.href}>{e.texto}</a>)}
+        <a href="/productos/erp">ERP Alldz</a>
+      </nav>
+      <div class="pie-columna">
+        <span class="pie-titulo">Contacto</span>
+        <a href={enlaceWhatsApp()} target="_blank" rel="noopener" class="pie-enlace-icono">
+          <IconoWhatsApp tamano={16} />
+          {sitio.whatsapp.visible}
+        </a>
+        <a href={sitio.instagram.url} target="_blank" rel="noopener" class="pie-enlace-icono">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          @{sitio.instagram.usuario}
+        </a>
       </div>
-
-      <!-- Contacto -->
-      <div class="footer-col">
-        <span class="footer-col-label">Contacto</span>
-        <div class="footer-contact">
-          <a href="https://wa.me/595995616312?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="footer-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.862L.057 23.75a.5.5 0 0 0 .614.614l5.906-1.47A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.528-5.228-1.446l-.374-.222-3.875.964.982-3.763-.245-.388A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-            </svg>
-            +595 982 908 467
-          </a>
-          <a href="https://www.instagram.com/alldzsystems/" target="_blank" rel="noopener" class="footer-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-            @alldzsystems
-          </a>
-        </div>
-      </div>
-
     </div>
-
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Alldz Systems · Paraguay</span>
+    <div class="pie-abajo">
+      <span>© {anio} {sitio.nombre} · Paraguay</span>
+      <span>Hecho a medida, como lo que entregamos.</span>
     </div>
   </div>
 </footer>
 
 <style>
-  footer {
-    padding: 60px 0 32px;
-    background: var(--bg-darker);
-    border-top: 1px solid rgba(255,255,255,.06);
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 48px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    margin-bottom: 24px;
-  }
-
-  .footer-brand {
-    display: block;
-    font-weight: 600;
-    font-size: 16px;
-    letter-spacing: -.3px;
-    color: rgba(255,255,255,.75);
-    margin-bottom: 10px;
-  }
-  .footer-tagline {
-    font-size: 13px;
-    color: rgba(255,255,255,.3);
-    line-height: 1.6;
-  }
-
-  .footer-col-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.28);
-    margin-bottom: 16px;
-  }
-
-  .footer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .footer-nav a {
-    font-size: 14px;
-    color: rgba(255,255,255,.45);
-    transition: color 250ms;
-  }
-  .footer-nav a:hover { color: rgba(255,255,255,.85); }
-
-  .footer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .footer-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    color: rgba(255,255,255,.45);
-    transition: color 250ms;
-  }
-  .footer-link:hover { color: rgba(255,255,255,.85); }
-
-  .footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .footer-copy {
-    font-size: 12px;
-    color: rgba(255,255,255,.2);
-  }
-
-  @media (max-width: 768px) {
-    .footer-top {
-      grid-template-columns: 1fr 1fr;
-    }
-    .footer-brand-col {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .footer-top {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    .footer-brand-col { grid-column: auto; }
+  .pie { background: var(--tinta); color: #e6e8ec; padding: 64px 0 28px; margin-top: 32px; }
+  .pie-arriba { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .pie-marca { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .pie-frase { font-family: var(--font-titular); font-size: 22px; line-height: 1.2; color: #fff; max-width: 24ch; }
+  .pie-lugar { font-size: 15px; color: #b9bec9; }
+  .pie-columna { display: flex; flex-direction: column; gap: 10px; }
+  .pie-columna a { font-size: 16px; color: #d4d8e0; }
+  .pie-columna a:hover { color: #fff; }
+  .pie-titulo { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #9aa3b8; margin-bottom: 4px; }
+  .pie-enlace-icono { display: inline-flex; align-items: center; gap: 8px; }
+  .pie-abajo { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; font-size: 14px; color: #9aa3b8; }
+  @media (max-width: 760px) {
+    .pie-arriba { grid-template-columns: 1fr; gap: 28px; }
   }
 </style>

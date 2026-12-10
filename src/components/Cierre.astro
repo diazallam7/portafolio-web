@@ -1,0 +1,33 @@
+---
+import { enlaceWhatsApp } from "../data/sitio";
+import IconoWhatsApp from "./IconoWhatsApp.astro";
+interface Props { titulo?: string; texto?: string; mensaje?: string }
+const {
+  titulo = "Contame qué necesita tu negocio.",
+  texto = "Veinte minutos por WhatsApp o videollamada. Sin formularios, sin compromiso. De ahí sale un documento de una página con lo que propongo.",
+  mensaje = "Hola, quiero contarte qué necesita mi negocio.",
+} = Astro.props;
+---
+<section class="cierre">
+  <div class="contenedor cierre-interior aparece">
+    <div>
+      <span class="etiqueta etiqueta-clara">Siguiente paso</span>
+      <h2 class="cierre-titulo">{titulo}</h2>
+      <p class="cierre-texto">{texto}</p>
+    </div>
+    <a href={enlaceWhatsApp(mensaje)} class="boton boton-claro cierre-boton" target="_blank" rel="noopener">
+      <IconoWhatsApp tamano={20} />
+      Escribinos por WhatsApp
+    </a>
+  </div>
+</section>
+
+<style>
+  .cierre { background: var(--tinta); color: #fff; padding: 88px 0; }
+  .cierre-interior { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  .etiqueta-clara { color: #b9bec9; }
+  .cierre-titulo { color: #fff; max-width: 18ch; }
+  .cierre-texto { margin-top: 14px; font-size: 18px; color: #d4d8e0; max-width: 56ch; }
+  .cierre-boton { padding: 16px 26px; font-size: 18px; flex: none; }
+  @media (max-width: 680px) { .cierre { padding: 64px 0; } }
+</style>

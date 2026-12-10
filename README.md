@@ -1,46 +1,25 @@
-# Astro Starter Kit: Basics
+# Web de Alldz Systems
 
-```sh
-pnpm create astro@latest -- --template basics
+La web pública, https://alldz-systems.site, rehecha el 2026-12-10 con el kit de marca v1 (registro Editorial). Astro 6 y Tailwind 4, sin frameworks de interfaz; se publica en Vercel con cada push a `master`.
+
+## Páginas
+`/` inicio · `/servicios` · `/como-trabajamos` · `/productos` y `/productos/erp` · `/contacto` · `404`. Las rutas viejas `/proyectos` y `/erp` redirigen (en `astro.config.mjs` y `vercel.json`).
+
+## Dónde se cambia cada cosa
+- Textos, servicios, proceso, productos, número de WhatsApp e Instagram: `src/data/sitio.ts`.
+- Colores y tipografías (del kit): `src/styles/global.css`.
+- Cabecera, pie, cierre con WhatsApp: `src/components/`.
+- Logo: `public/marca/`.
+
+## Reglas
+- Nunca se publican nombres, logos ni capturas de clientes. Se nombran rubros, no clientes.
+- El número visible es el de WhatsApp Business (0995). Kuota y el ERP se muestran solo con datos ficticios.
+- Voseo, sin promesas de plazos ni cifras que no se puedan demostrar.
+
+## Desarrollo
+```bash
+pnpm install
+pnpm dev       # localhost:4321
+pnpm build     # dist/
 ```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Siempre pnpm, nunca npm.

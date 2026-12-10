@@ -1,0 +1,89 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import FlotanteWhatsApp from "../components/FlotanteWhatsApp.astro";
+import { sitio } from "../data/sitio";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  imagen?: string;
+}
+const { titulo = `${sitio.nombre} · Software a medida para negocios en Paraguay`, descripcion = sitio.descripcion, imagen = "/alldz-og.png" } = Astro.props;
+
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagenUrl = new URL(imagen, Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: sitio.nombre,
+  url: sitio.url,
+  logo: `${sitio.url}/marca/alldz-logo@4x.png`,
+  description: sitio.descripcion,
+  founder: { "@type": "Person", name: sitio.fundador },
+  address: { "@type": "PostalAddress", addressLocality: "Hernandarias", addressRegion: "Alto Paraná", addressCountry: "PY" },
+  areaServed: "PY",
+  contactPoint: { "@type": "ContactPoint", telephone: `+${sitio.whatsapp.numero}`, contactType: "sales", availableLanguage: "es" },
+  sameAs: [sitio.instagram.url],
+};
+---
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f5f5f3" />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenUrl} />
+    <meta property="og:locale" content="es_PY" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#contenido" class="saltar">Ir al contenido</a>
+    <Nav />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <FlotanteWhatsApp />
+    <script>
+      // Aparición suave al hacer scroll. Sin dependencias.
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          for (const e of entradas) {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observador.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".aparece").forEach((el) => observador.observe(el));
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .saltar { position: absolute; left: -999px; top: 8px; background: var(--tinta); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 1000; }
+  .saltar:focus { left: 8px; }
+</style>

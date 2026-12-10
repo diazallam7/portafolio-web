@@ -1,33 +1,25 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guía para trabajar en este repositorio: la web pública de Alldz Systems (https://alldz-systems.site).
 
-## Commands
-
+## Comandos
 ```bash
-pnpm dev        # Start dev server (localhost:4321)
-pnpm build      # Production build to dist/
-pnpm preview    # Preview production build locally
+pnpm dev       # servidor local en localhost:4321
+pnpm build     # salida estática en dist/
+pnpm preview   # ver el build
 ```
+Siempre pnpm, nunca npm. No hay pruebas ni lint configurados.
 
-No test or lint commands are configured.
+## Cómo está armada
+- Astro 6 + Tailwind 4 (plugin de Vite, sin `tailwind.config`). Sin frameworks de interfaz; cada componente lleva su CSS y, si hace falta, un `<script>` propio.
+- `src/layouts/Base.astro`: cabecera, SEO (canónica, Open Graph, JSON-LD de la organización), fuentes, cabecera y pie, botón flotante de WhatsApp y la animación de aparición.
+- `src/data/sitio.ts`: todos los textos de datos (contacto, navegación, rubros, servicios, proceso, productos). Cambiar textos ahí, no en las páginas.
+- `src/styles/global.css`: tokens del kit de marca v1 (registro Editorial) y las clases base (`contenedor`, `seccion`, `boton`, `tarjeta`, `rejilla`).
+- Páginas en `src/pages/`: inicio, servicios, como-trabajamos, productos (índice y erp), contacto y 404. Redirecciones de rutas viejas en `astro.config.mjs` y `vercel.json`.
+- Publicación: Vercel, con cada push a `master`.
 
-## Architecture
-
-Single-page portfolio site for Alldz Systems — a Spanish-language business software company. Built with **Astro 5 + Tailwind CSS v4** (no UI frameworks; pure Astro components with vanilla JS).
-
-**Entry point:** `src/pages/index.astro` composes all sections in order:
-`Nav → Hero → Capacidades → Proyectos → ERP → Proceso → Diferenciadores → CTA → Footer`
-
-**Layout:** `src/layouts/Layout.astro` is a thin HTML shell that loads Google Fonts (DM Serif Display, DM Sans, JetBrains Mono) and applies `src/styles/global.css`.
-
-**Styling:** Tailwind CSS v4 is configured via Vite plugin in `astro.config.mjs` — there is **no `tailwind.config.js`**. Design tokens (colors, fonts) are defined as CSS custom properties in `src/styles/global.css` using the `@theme` block.
-
-**Interactivity pattern:** Each component is self-contained — animations and scroll effects use `IntersectionObserver` and scroll event listeners in `<script>` tags within the `.astro` file itself. There is no shared JS module or store.
-
-**Content:** All data (project cards, capability items, process steps, differentiators) is **hardcoded** as JS objects/arrays inside each component. There are no Astro content collections.
-
-**Notable components:**
-- `ERP.astro` — complex sticky-scroll section (310vh height) with image crossfade and progress tracking driven by scroll position.
-- `Proyectos.astro` — cursor-following spotlight effect per card, mixed grid layout.
-- `Nav.astro` — scroll-triggered background blur and logo scale transition.
+## Reglas de contenido
+- Kit de marca: `alldz-marketing/contexto/kit-de-marca.md`. Papel, tinta y un solo ámbar por sección; Fraunces en titulares, IBM Plex Sans en texto.
+- Nunca nombres, logos, capturas ni casos de clientes. Se nombran rubros.
+- Número visible: WhatsApp Business +595 995 616 312. Instagram `@alldzsystems`.
+- Voseo paraguayo, profesional y directo. Sin promesas de plazos ni cifras que no se puedan demostrar. Sin emojis, sin fotos de stock, sin robots.
